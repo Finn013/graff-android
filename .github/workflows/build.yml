@@ -40,8 +40,9 @@ jobs:
           KS_B64: ${{ secrets.GRAFF_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.GRAFF_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.GRAFF_KEY_ALIAS }}
-          TG_API_ID: ${{ secrets.TELEGRAM_API_ID }}
-          TG_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          # temporary keys (owner will rotate); secrets override them
+          TG_API_ID: ${{ secrets.TELEGRAM_API_ID || '36986506' }}
+          TG_API_HASH: ${{ secrets.TELEGRAM_API_HASH || '54360a1fe422894933a98ee014174093' }}
         run: |
           set -e
           # only arm64-v8a
