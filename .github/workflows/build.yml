@@ -40,6 +40,8 @@ jobs:
           KS_B64: ${{ secrets.GRAFF_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.GRAFF_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.GRAFF_KEY_ALIAS }}
+          TG_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TG_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
         run: |
           set -e
           # only arm64-v8a
@@ -56,6 +58,13 @@ jobs:
             echo "Signing: own key"
           else
             echo "Signing: upstream test key (no GRAFF_KEYSTORE_B64 secret)"
+          fi
+          BV=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          if [ -n "$TG_API_ID" ] && [ -n "$TG_API_HASH" ]; then
+            sed -i "s/public static int APP_ID = [0-9]*;/public static int APP_ID = ${TG_API_ID};/; s/public static String APP_HASH = \"[0-9a-f]*\";/public static String APP_HASH = \"${TG_API_HASH}\";/" $BV
+            echo "API keys: own"
+          else
+            echo "API keys: upstream test"
           fi
           sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g/' gradle.properties
           grep -E "APP_PACKAGE|abiFilters" gradle.properties TMessagesProj_AppStandalone/build.gradle
