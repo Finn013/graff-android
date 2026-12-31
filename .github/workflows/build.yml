@@ -1,0 +1,73 @@
+name: Graff build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths:
+      - '.github/workflows/build.yml'
+      - 'graff/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GRAFF_PACKAGE: ir.finni.graff
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android NDK + CMake
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "build-tools;36.0.0" "platforms;android-36" >/dev/null
+
+      - name: Graff config (arm64 only, package, signing)
+        env:
+          KS_B64: ${{ secrets.GRAFF_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.GRAFF_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.GRAFF_KEY_ALIAS }}
+        run: |
+          set -e
+          # only arm64-v8a
+          sed -i 's/abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"/abiFilters "arm64-v8a"/' TMessagesProj_AppStandalone/build.gradle
+          # package: ir.finni.graff + ".web" suffix from upstream => ir.finni.graff.web
+          sed -i "s/^APP_PACKAGE=.*/APP_PACKAGE=${GRAFF_PACKAGE}/" gradle.properties
+          for f in TMessagesProj/google-services.json TMessagesProj_AppStandalone/google-services.json; do
+            sed -i "s/\"org.telegram.messenger.web\"/\"${GRAFF_PACKAGE}.web\"/" $f
+          done
+          # signing with own key
+          echo "$KS_B64" | base64 -d > TMessagesProj/config/release.keystore
+          sed -i "s/^RELEASE_KEY_PASSWORD=.*/RELEASE_KEY_PASSWORD=${KS_PASS}/; s/^RELEASE_STORE_PASSWORD=.*/RELEASE_STORE_PASSWORD=${KS_PASS}/; s/^RELEASE_KEY_ALIAS=.*/RELEASE_KEY_ALIAS=${KS_ALIAS}/" gradle.properties
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g/' gradle.properties
+          grep -E "APP_PACKAGE|abiFilters" gradle.properties TMessagesProj_AppStandalone/build.gradle
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: ./gradlew --no-daemon :TMessagesProj_AppStandalone:assembleAfatStandalone --stacktrace
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          find TMessagesProj_AppStandalone/build/outputs/apk -name '*.apk' -exec cp {} out/ \;
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graff-apk
+          path: out/*.apk
+          retention-days: 14
