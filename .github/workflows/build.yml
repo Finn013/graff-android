@@ -50,8 +50,13 @@ jobs:
             sed -i "s/\"org.telegram.messenger.web\"/\"${GRAFF_PACKAGE}.web\"/" $f
           done
           # signing with own key
-          echo "$KS_B64" | base64 -d > TMessagesProj/config/release.keystore
-          sed -i "s/^RELEASE_KEY_PASSWORD=.*/RELEASE_KEY_PASSWORD=${KS_PASS}/; s/^RELEASE_STORE_PASSWORD=.*/RELEASE_STORE_PASSWORD=${KS_PASS}/; s/^RELEASE_KEY_ALIAS=.*/RELEASE_KEY_ALIAS=${KS_ALIAS}/" gradle.properties
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > TMessagesProj/config/release.keystore
+            sed -i "s/^RELEASE_KEY_PASSWORD=.*/RELEASE_KEY_PASSWORD=${KS_PASS}/; s/^RELEASE_STORE_PASSWORD=.*/RELEASE_STORE_PASSWORD=${KS_PASS}/; s/^RELEASE_KEY_ALIAS=.*/RELEASE_KEY_ALIAS=${KS_ALIAS}/" gradle.properties
+            echo "Signing: own key"
+          else
+            echo "Signing: upstream test key (no GRAFF_KEYSTORE_B64 secret)"
+          fi
           sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g/' gradle.properties
           grep -E "APP_PACKAGE|abiFilters" gradle.properties TMessagesProj_AppStandalone/build.gradle
 
