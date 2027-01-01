@@ -44,6 +44,8 @@ public final class GraffToolsSection {
 
     static {
         toggle(SECTION_TOOLS, 200, GraffStrings.RECENT_CHATS_PANEL, GraffConfig.KEY_RECENT_CHATS, true, GraffStrings.RECENT_CHATS_INFO);
+        toggle(SECTION_TOOLS, 201, GraffStrings.FAVORITES_FLAG, GraffConfig.KEY_FAVORITES, true, GraffStrings.FAVORITES_INFO);
+        button(SECTION_TOOLS, 202, GraffStrings.FAVORITES, GraffFavorites::showList, () -> String.valueOf(GraffFavorites.count(org.telegram.messenger.UserConfig.selectedAccount)), null);
     }
 
     private GraffToolsSection() {

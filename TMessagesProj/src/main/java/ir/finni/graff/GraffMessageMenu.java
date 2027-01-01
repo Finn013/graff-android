@@ -21,7 +21,7 @@ public final class GraffMessageMenu {
             return;
         }
         try {
-            // each tool adds its own item here
+            GraffFavorites.addMenuOption(fragment, message, icons, items, options);
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -34,6 +34,9 @@ public final class GraffMessageMenu {
         }
         try {
             switch (option) {
+                case GraffFavorites.OPTION_FAVORITE:
+                    GraffFavorites.onOption(fragment, message);
+                    return true;
                 default:
                     return false;
             }

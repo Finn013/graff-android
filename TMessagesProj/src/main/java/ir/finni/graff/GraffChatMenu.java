@@ -15,6 +15,8 @@ public final class GraffChatMenu {
     public static final int ALL_MEDIA = 990;
     /** Item 30: strip of recently opened chats. */
     public static final int RECENT_CHATS = 991;
+    /** Item 31: local favorite messages. */
+    public static final int FAVORITES = 992;
 
     private GraffChatMenu() {
     }
@@ -35,6 +37,9 @@ public final class GraffChatMenu {
         if (GraffConfig.isRecentChatsPanel() && fragment.getChatMode() == 0) {
             headerItem.lazilyAddSubItem(RECENT_CHATS, R.drawable.msg_recent, GraffStrings.RECENT_CHATS);
         }
+        if (GraffConfig.getFlag(GraffConfig.KEY_FAVORITES, true) && fragment.getChatMode() == 0) {
+            headerItem.lazilyAddSubItem(FAVORITES, R.drawable.msg_fave, GraffStrings.FAVORITES);
+        }
     }
 
     /** Hook in the header menu click handler; true if the id was a Graff item. */
@@ -45,6 +50,9 @@ public final class GraffChatMenu {
                 return true;
             case RECENT_CHATS:
                 GraffRecentChats.show(fragment);
+                return true;
+            case FAVORITES:
+                GraffFavorites.showList(fragment);
                 return true;
         }
         return false;
