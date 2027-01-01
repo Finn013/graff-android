@@ -16,6 +16,12 @@
 - `.github/workflows/build.yml`, ручной запуск (workflow_dispatch) на master; push запускает только при изменении build.yml или graff/**. ~2 ч. Артефакт `graff-apk` (arm64-v8a).
 - Секреты (необязательно): TELEGRAM_API_ID, TELEGRAM_API_HASH, GRAFF_KEYSTORE_*.
 
+## Проверка компиляции
+- `.github/workflows/compile.yml` («Graff compile check») — быстрая проверка, что Java-код компилируется: `:TMessagesProj:compileReleaseJavaWithJavac` (+ генерация tlgen/LocalizationUtils как зависимости), без сборки натива (CMake/externalNativeBuild отключены init-скриптом только в этом workflow) и без APK. ~3–5 мин. Лог — артефакт `compile-log`, ошибки javac — в Summary запуска.
+- Запускается сам на push в master при изменениях в `TMessagesProj/src/**` или в самом compile.yml; есть ручной запуск (workflow_dispatch). Новый push отменяет предыдущую проверку.
+- После КАЖДОГО коммита с кодом дождаться зелёного compile.yml (`GET /repos/Finn013/graff-android/actions/runs?workflow_id=compile.yml`). Красный — чинить отдельным коммитом (`fix(...)`), пока не станет зелёным.
+- Полную сборку APK (build.yml, ~2 ч) запускать только по согласованию с владельцем.
+
 ## Где хуки (13.5.0)
 - Призрак: `ConnectionsManager.sendRequestInternal` (фильтр по типу запроса: setTyping, readHistory, stories.readStories/incrementStoryViews, account.updateStatus).
 - Локальная расшифровка: `MessagesController.speechToTextAllowed()`; `TranscribeButton.useLocal`, `DictationAsr`, `DictationModels`; кнопка — `ChatMessageCell.updateWaveform`.
