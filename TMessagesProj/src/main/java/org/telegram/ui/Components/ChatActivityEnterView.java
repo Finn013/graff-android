@@ -991,7 +991,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private ChatActivity.ReplyQuote replyingQuote;
     private MessageObject botMessageObject;
     private TLGen_WebPage messageWebPage;
-    private boolean messageWebPageSearch = true;
+    private boolean messageWebPageSearch = !ir.finni.graff.GraffConfig.isNoLinkPreviewByDefault(); // Graff: no link previews by default
     private ChatActivityEnterViewDelegate delegate;
     private TrendingStickersAlert trendingStickersAlert;
 
@@ -8973,7 +8973,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 if (delegate != null) {
                     if (!ignoreTextChange) {
                         if (before > count + 1 || (count - before) > 2 || TextUtils.isEmpty(charSequence)) {
-                            messageWebPageSearch = true;
+                            messageWebPageSearch = !ir.finni.graff.GraffConfig.isNoLinkPreviewByDefault(); // Graff
                         }
                         delegate.onTextChanged(charSequence, before > count + 1 || (count - before) > 2, false);
                     }

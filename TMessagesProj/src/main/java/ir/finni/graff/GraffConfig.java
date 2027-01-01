@@ -261,4 +261,15 @@ public final class GraffConfig {
     public static void setBlockSecretChats(boolean value) {
         putBoolean(KEY_BLOCK_SECRET_CHATS, value);
     }
+
+    private static final String KEY_NO_LINK_PREVIEW = "no_link_preview_default";
+
+    /** New messages are sent without a link preview (the preview search is off in the input field). Off by default. */
+    public static boolean isNoLinkPreviewByDefault() {
+        return getPreferences().getBoolean(KEY_NO_LINK_PREVIEW, false);
+    }
+
+    public static void setNoLinkPreviewByDefault(boolean value) {
+        putBoolean(KEY_NO_LINK_PREVIEW, value);
+    }
 }
