@@ -93,6 +93,7 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
     public EditTextCaption(Context context, Theme.ResourcesProvider resourcesProvider) {
         super(context);
         this.resourcesProvider = resourcesProvider;
+        ir.finni.graff.GraffInputTools.attach(this); // Graff: undo/redo
         quoteColor = themedQuoteColor = Theme.getColor(Theme.key_chat_inQuote, resourcesProvider);
         addTextChangedListener(new TextWatcher() {
             @Override
@@ -719,7 +720,9 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
             public boolean onCreateActionMode(ActionMode mode, Menu menu) {
                 copyPasteShowed = true;
                 onContextMenuOpen();
-                return callback.onCreateActionMode(mode, menu);
+                boolean created = callback.onCreateActionMode(mode, menu);
+                ir.finni.graff.GraffInputTools.onCreateActionMode(EditTextCaption.this, menu); // Graff: undo/redo
+                return created;
             }
 
             @Override
@@ -729,6 +732,10 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
 
             @Override
             public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
+                if (ir.finni.graff.GraffInputTools.onActionItemClicked(EditTextCaption.this, item.getItemId())) { // Graff: undo/redo
+                    mode.finish();
+                    return true;
+                }
                 if (performMenuAction(item.getItemId())) {
                     mode.finish();
                     return true;

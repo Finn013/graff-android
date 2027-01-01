@@ -50,6 +50,8 @@ public final class GraffToolsSection {
         toggle(SECTION_TOOLS, 204, GraffStrings.EXTRACT_FLAG, GraffConfig.KEY_EXTRACT, true, GraffStrings.EXTRACT_INFO);
         toggle(SECTION_TOOLS, 205, GraffStrings.IDS_FLAG, GraffConfig.KEY_IDS, true, GraffStrings.IDS_INFO);
         button(SECTION_TOOLS, 206, GraffStrings.FIND_BY_ID, GraffIdFinder::ask, null, GraffStrings.FIND_BY_ID_INFO);
+        toggle(SECTION_TOOLS, 207, GraffStrings.INPUT_UNDO_FLAG, GraffConfig.KEY_INPUT_UNDO, true, null);
+        toggle(SECTION_TOOLS, 208, GraffStrings.QUICK_REPLY_FLAG, GraffConfig.KEY_QUICK_REPLY, true, GraffStrings.INPUT_TOOLS_INFO);
     }
 
     private GraffToolsSection() {

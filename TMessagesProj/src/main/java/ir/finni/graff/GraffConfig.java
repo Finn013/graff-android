@@ -437,6 +437,8 @@ public final class GraffConfig {
     public static final String KEY_CHAT_NOTES = "chat_notes_enabled";
     public static final String KEY_EXTRACT = "extract_enabled";
     public static final String KEY_IDS = "ids_enabled";
+    public static final String KEY_INPUT_UNDO = "input_undo_enabled";
+    public static final String KEY_QUICK_REPLY = "quick_reply_enabled";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {
