@@ -30,6 +30,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
@@ -73,6 +74,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_FILTERS_LIST = 41;
     private static final int ID_HIDE_SPONSORED = 50;
     private static final int ID_HIDE_PROXY_SPONSOR = 51;
+    private static final int ID_HIDE_TRENDING_STICKERS = 52;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -139,6 +141,7 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asHeader(GraffStrings.ADS_HEADER));
         items.add(UItem.asCheck(ID_HIDE_SPONSORED, GraffStrings.HIDE_SPONSORED).setChecked(GraffConfig.isHideSponsored()));
         items.add(UItem.asCheck(ID_HIDE_PROXY_SPONSOR, GraffStrings.HIDE_PROXY_SPONSOR).setChecked(GraffConfig.isHideProxySponsor()));
+        items.add(UItem.asCheck(ID_HIDE_TRENDING_STICKERS, GraffStrings.HIDE_TRENDING_STICKERS).setChecked(GraffConfig.isHideTrendingStickers()));
         items.add(UItem.asShadow(GraffStrings.ADS_INFO));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
@@ -364,6 +367,19 @@ public class GraffSettingsActivity extends BaseFragment {
             case ID_HIDE_SPONSORED:
                 toggle(view, !GraffConfig.isHideSponsored(), GraffConfig::setHideSponsored);
                 return true;
+            case ID_HIDE_TRENDING_STICKERS: {
+                boolean value = !GraffConfig.isHideTrendingStickers();
+                toggle(view, value, GraffConfig::setHideTrendingStickers);
+                for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                    if (UserConfig.getInstance(a).isClientActivated()) {
+                        if (!value) {
+                            MediaDataController.getInstance(a).loadFeaturedStickers(false, false);
+                        }
+                        NotificationCenter.getInstance(a).postNotificationName(NotificationCenter.featuredStickersDidLoad);
+                    }
+                }
+                return true;
+            }
             case ID_HIDE_PROXY_SPONSOR:
                 toggle(view, !GraffConfig.isHideProxySponsor(), GraffConfig::setHideProxySponsor);
                 for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {

@@ -237,4 +237,15 @@ public final class GraffConfig {
     public static void setHideProxySponsor(boolean value) {
         putBoolean(KEY_HIDE_PROXY_SPONSOR, value);
     }
+
+    private static final String KEY_HIDE_TRENDING_STICKERS = "hide_trending_stickers";
+
+    /** Do not load or show trending (featured) sticker sets. Off by default. */
+    public static boolean isHideTrendingStickers() {
+        return getPreferences().getBoolean(KEY_HIDE_TRENDING_STICKERS, false);
+    }
+
+    public static void setHideTrendingStickers(boolean value) {
+        putBoolean(KEY_HIDE_TRENDING_STICKERS, value);
+    }
 }

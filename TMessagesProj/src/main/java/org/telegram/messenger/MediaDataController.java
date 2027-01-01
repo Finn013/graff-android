@@ -1762,6 +1762,7 @@ public class MediaDataController extends BaseController {
     }
 
     public ArrayList<TLGen_StickerSetCovered> getFeaturedStickerSets() {
+        if (ir.finni.graff.GraffConfig.isHideTrendingStickers()) return new ArrayList<>(); // Graff: no trending stickers
         return featuredStickerSets[0];
     }
 
@@ -1770,6 +1771,7 @@ public class MediaDataController extends BaseController {
     }
 
     public ArrayList<Long> getUnreadStickerSets() {
+        if (ir.finni.graff.GraffConfig.isHideTrendingStickers()) return new ArrayList<>(); // Graff: no trending badge
         return unreadStickerSets[0];
     }
 
@@ -2268,6 +2270,7 @@ public class MediaDataController extends BaseController {
     }
 
     public void loadFeaturedStickers(boolean emoji, boolean cache) {
+        if (!emoji && ir.finni.graff.GraffConfig.isHideTrendingStickers()) return; // Graff: do not load trending stickers
         if (loadingFeaturedStickers[emoji ? 1 : 0]) {
             return;
         }
