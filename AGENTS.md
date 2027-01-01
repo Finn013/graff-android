@@ -33,5 +33,10 @@
 - Удалённые/изменённые: `MessagesController.processUpdateArray` (updateDeleteMessages, updateDeleteChannelMessages, updateEditMessage). Образец — AyuGram4A com.radolyn.ayugram.
 - Иконки graff_fg/graff_bg лежат в модуле TMessagesProj_AppStandalone → из TMessagesProj брать через getIdentifier.
 
+- Файлы/загрузки: имя файла — `MediaController.saveFile` (Android 10+ → `GraffFiles.savedFileName`); папка загрузок — `ImageLoader.createMediaPaths` (`GraffFiles.downloadDir`); Android/data — `GraffDocumentsProvider` (провайдер в AndroidManifest.xml, authority `${applicationId}.graff.documents`); менеджер загрузок — `GraffDownloadsActivity` (SearchDownloadsContainer).
+- Истории в галерею: `PeerStoriesView` (условие Premium в меню, allowShare сохраняет noforwards).
+- Голос: `AudioCapture.startCapture/stopCapture/readOnce` и `RoundVideoCodecRecorder` → `GraffVoice` (эффекты), `GraffVoiceChanger` (pitch).
+- Чат: меню ⋮ — `ChatActivity` (`GraffChatMenu.ALL_MEDIA` = 990); сворачивание — `MessageObject.generateLayout` + `ChatActivity.didPressUrl` (`GraffCollapse`); цвет пузырей — `MessageDrawable.setTop`/отрисовка (`GraffBubbles`); щипок — `chatListView.onInterceptTouchEvent/onTouchEvent` (`GraffPinch`).
+
 ## Текущее состояние
 См. GRAFF_CHECKLIST.md и историю коммитов.
