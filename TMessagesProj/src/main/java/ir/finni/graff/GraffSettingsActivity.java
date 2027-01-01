@@ -49,6 +49,7 @@ import java.util.ArrayList;
 
 import ir.finni.graff.messages.GraffDeletedMessages;
 import ir.finni.graff.messages.GraffMessagesDb;
+import ir.finni.graff.messages.GraffMessageFilters;
 
 /** "Graff settings": the mod menu. Opened from the Graff row in Settings. */
 public class GraffSettingsActivity extends BaseFragment {
@@ -142,6 +143,10 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asButton(ID_EDITED_COLOR, GraffStrings.EDITED_COLOR, colorName(GraffConfig.getEditedColor())));
         items.add(UItem.asButton(ID_EDITS_CLEAR, GraffStrings.EDITS_CLEAR).red());
         items.add(UItem.asShadow(GraffStrings.EDITED_INFO));
+        items.add(UItem.asHeader(GraffStrings.FILTERS_HEADER));
+        items.add(UItem.asCheck(ID_FILTERS_ENABLED, GraffStrings.FILTERS_ENABLED).setChecked(GraffConfig.isFiltersEnabled()));
+        items.add(UItem.asButton(ID_FILTERS_LIST, GraffStrings.FILTERS_LIST, GraffMessageFilters.getCount() + GraffStrings.COUNT_SUFFIX));
+        items.add(UItem.asShadow(GraffStrings.FILTERS_INFO));
     }
 
     private static String deletedModeName(int mode) {
@@ -309,6 +314,26 @@ public class GraffSettingsActivity extends BaseFragment {
                         GraffMessagesDb.getInstance().clearEdits();
                         AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, GraffStrings.EDITS_CLEARED).show());
                     });
+                });
+                return true;
+            case ID_FILTERS_ENABLED: {
+                boolean value = !GraffConfig.isFiltersEnabled();
+                GraffConfig.setFiltersEnabled(value);
+                GraffMessageFilters.invalidate();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(value);
+                }
+                refreshList();
+                return true;
+            }
+            case ID_FILTERS_LIST:
+                showTextDialog(GraffStrings.FILTERS_LIST, GraffConfig.getFiltersList(), GraffStrings.FILTERS_LIST_HINT, true, text -> {
+                    GraffConfig.setFiltersList(text);
+                    GraffMessageFilters.invalidate();
+                    String error = GraffMessageFilters.getLastError();
+                    if (error != null) {
+                        BulletinFactory.of(this).createSimpleBulletin(R.raw.error, GraffStrings.FILTERS_BAD_REGEX + error).show();
+                    }
                 });
                 return true;
         }

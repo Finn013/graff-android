@@ -39244,6 +39244,9 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+            if (viewType == ir.finni.graff.messages.GraffMessageFilters.VIEW_TYPE_HIDDEN) { // Graff: hidden by a filter
+                return new RecyclerListView.Holder(ir.finni.graff.messages.GraffMessageFilters.createHiddenView(mContext));
+            }
             final ChatItemType type = ChatItemType.of(viewType);
             View view = null;
             if (type == ChatItemType.MESSAGE) {
@@ -39639,6 +39642,9 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+            if (holder.getItemViewType() == ir.finni.graff.messages.GraffMessageFilters.VIEW_TYPE_HIDDEN) { // Graff: hidden by a filter
+                return;
+            }
             if (position == botInfoRow || position == botInfoEmptyRow) {
                 BotHelpCell helpView = (BotHelpCell) holder.itemView;
                 if (UserObject.isReplyUser(currentUser)) {
@@ -40272,7 +40278,11 @@ public class ChatActivity extends BaseFragment implements
                 } else {
                     messages = ChatActivity.this.messages;
                 }
-                return ChatItemType.of(messages.get(position - messagesStartRow)).viewType();
+                final MessageObject graffMessage = messages.get(position - messagesStartRow);
+                if (ir.finni.graff.messages.GraffMessageFilters.isHidden(graffMessage, graffMessage.getGroupId() != 0 ? getGroup(graffMessage.getGroupId()) : null)) { // Graff: message filters
+                    return ir.finni.graff.messages.GraffMessageFilters.VIEW_TYPE_HIDDEN;
+                }
+                return ChatItemType.of(graffMessage).viewType();
             } else if (position == botInfoRow) {
                 return ChatItemType.BOT_INFO.viewType();
             } else if (position == userInfoRow) {
