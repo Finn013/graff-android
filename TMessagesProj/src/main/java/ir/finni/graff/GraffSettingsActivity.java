@@ -85,6 +85,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_DOWNLOAD_DIR = 81;
     private static final int ID_SAVE_STORIES = 82;
     private static final int ID_DOWNLOAD_MANAGER = 83;
+    private static final int ID_CHAT_MEDIA_MENU = 90;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -173,6 +174,10 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asButton(ID_DOWNLOAD_DIR, GraffStrings.DOWNLOAD_DIR, downloadDirName()));
         items.add(UItem.asCheck(ID_SAVE_STORIES, GraffStrings.SAVE_STORIES).setChecked(GraffConfig.isSaveStories()));
         items.add(UItem.asShadow(GraffStrings.FILES_INFO + "\n\n" + GraffStrings.DOWNLOAD_DIR_INFO + "\n\n" + GraffStrings.SAVE_STORIES_INFO));
+
+        items.add(UItem.asHeader(GraffStrings.CHAT_HEADER));
+        items.add(UItem.asCheck(ID_CHAT_MEDIA_MENU, GraffStrings.CHAT_MEDIA_MENU).setChecked(GraffConfig.isChatMediaMenu()));
+        items.add(UItem.asShadow(chatInfo()));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
         items.add(UItem.asButton(ID_DELETED_MODE, GraffStrings.DELETED_MODE, deletedModeName(GraffConfig.getDeletedMode())));
@@ -498,6 +503,20 @@ public class GraffSettingsActivity extends BaseFragment {
         showDialog(builder.create());
     }
 
+    private static String chatInfo() {
+        return GraffStrings.CHAT_INFO_MEDIA;
+    }
+
+    /** Returns true if the click was in the "Chat" section. */
+    private boolean onChatClick(UItem item, View view) {
+        switch (item.id) {
+            case ID_CHAT_MEDIA_MENU:
+                toggle(view, !GraffConfig.isChatMediaMenu(), GraffConfig::setChatMediaMenu);
+                return true;
+        }
+        return false;
+    }
+
     /** Returns true if the click was in the "Files and downloads" section. */
     private boolean onFilesClick(UItem item, View view) {
         switch (item.id) {
@@ -522,7 +541,7 @@ public class GraffSettingsActivity extends BaseFragment {
             presentFragment(new LanguageSelectActivity());
             return;
         }
-        if (onMessagesClick(item, view) || onFeatureClick(item, view) || onFilesClick(item, view)) {
+        if (onMessagesClick(item, view) || onFeatureClick(item, view) || onFilesClick(item, view) || onChatClick(item, view)) {
             return;
         }
         boolean value;

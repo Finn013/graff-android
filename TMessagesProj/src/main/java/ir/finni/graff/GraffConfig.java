@@ -324,6 +324,19 @@ public final class GraffConfig {
         putBoolean(KEY_SAVE_STORIES, value);
     }
 
+    // --- Chat ---
+
+    private static final String KEY_CHAT_MEDIA_MENU = "chat_media_menu";
+
+    /** "All media of the chat" in the chat menu. On by default. */
+    public static boolean isChatMediaMenu() {
+        return getPreferences().getBoolean(KEY_CHAT_MEDIA_MENU, true);
+    }
+
+    public static void setChatMediaMenu(boolean value) {
+        putBoolean(KEY_CHAT_MEDIA_MENU, value);
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */

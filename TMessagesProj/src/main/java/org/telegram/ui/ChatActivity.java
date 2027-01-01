@@ -4120,6 +4120,8 @@ public class ChatActivity extends BaseFragment implements
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/help", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 } else if (id == bot_settings) {
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/settings", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                } else if (id == ir.finni.graff.GraffChatMenu.ALL_MEDIA) { // Graff: all media of the chat
+                    ir.finni.graff.GraffChatMenu.openAllMedia(ChatActivity.this, dialog_id);
                 } else if (id == search) {
                     openSearchWithText(isSupportedTags() ? "" : null);
                 } else if (id == translate) {
@@ -4529,6 +4531,9 @@ public class ChatActivity extends BaseFragment implements
 
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
+            }
+            if (ir.finni.graff.GraffChatMenu.showAllMedia(dialog_id)) { // Graff: all media of the chat
+                headerItem.lazilyAddSubItem(ir.finni.graff.GraffChatMenu.ALL_MEDIA, R.drawable.msg_media, ir.finni.graff.GraffStrings.ALL_MEDIA);
             }
             if (ChatObject.isBoostSupported(currentChat) && (getUserConfig().isPremium() || ChatObject.isBoosted(chatInfo) || ChatObject.hasAdminRights(currentChat))) {
                 RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
