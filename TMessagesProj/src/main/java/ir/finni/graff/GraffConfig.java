@@ -310,6 +310,20 @@ public final class GraffConfig {
         getPreferences().edit().putString(KEY_DOWNLOAD_DIR, value == null ? "" : value).apply();
     }
 
+    private static final String KEY_SAVE_STORIES = "save_stories";
+
+    /**
+     * "Save to gallery" in the story menu without Premium. Only for stories that allow it
+     * (public, no noforwards / protected content) - the same rule upstream uses for Premium. Off by default.
+     */
+    public static boolean isSaveStories() {
+        return getPreferences().getBoolean(KEY_SAVE_STORIES, false);
+    }
+
+    public static void setSaveStories(boolean value) {
+        putBoolean(KEY_SAVE_STORIES, value);
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */
