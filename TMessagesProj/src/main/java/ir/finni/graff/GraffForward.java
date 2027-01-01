@@ -31,6 +31,15 @@ public final class GraffForward {
         return GraffConfig.getFlag(GraffConfig.KEY_FWD_COMMENT_AFTER, false);
     }
 
+    /**
+     * Hook in ChatActivityEnterView.sendMessageInternal: true if the messages being forwarded should go
+     * first and the typed comment after them (not for scheduled or paid messages).
+     */
+    public static boolean sendCommentAfter(boolean hasForwarding, CharSequence comment, int scheduleDate, boolean scheduleMode, long payStars) {
+        return hasForwarding && isCommentAfter() && comment != null && comment.length() > 0
+                && scheduleDate == 0 && !scheduleMode && payStars <= 0;
+    }
+
     /** Hook in the MessagePreviewParams constructor. */
     public static void applyDefaults(MessagePreviewParams params) {
         if (params == null || params.noforwards || params.isSecret) {

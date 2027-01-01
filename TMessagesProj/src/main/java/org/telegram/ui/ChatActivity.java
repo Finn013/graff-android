@@ -36577,6 +36577,10 @@ public class ChatActivity extends BaseFragment implements
                 for (int a = 0; a < dids.size(); a++) {
                     final long did = dids.get(a).dialogId;
                     final Long price = prices == null ? (Long) 0L : prices.get(did);
+                    final boolean graffCommentAfter = ir.finni.graff.GraffForward.isCommentAfter(); // Graff: comment after the forward
+                    if (graffCommentAfter) {
+                        getSendMessagesHelper().sendMessage(fmessages, did, ir.finni.graff.GraffForward.isNoAuthor(), ir.finni.graff.GraffForward.isNoAuthor() && ir.finni.graff.GraffForward.isNoCaption(), notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+                    }
                     if (message != null) {
                         final SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, notify, scheduleDate, scheduleRepeatPeriod, null, false);
                         params.sendMessageChatArguments = getMessageChatSendParams();
@@ -36585,7 +36589,9 @@ public class ChatActivity extends BaseFragment implements
                         params.suggestionParams = messageSuggestionParams;
                         getSendMessagesHelper().sendMessage(params);
                     }
-                    getSendMessagesHelper().sendMessage(fmessages, did, ir.finni.graff.GraffForward.isNoAuthor(), ir.finni.graff.GraffForward.isNoAuthor() && ir.finni.graff.GraffForward.isNoCaption(), notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams()); // Graff: special forward
+                    if (!graffCommentAfter) {
+                        getSendMessagesHelper().sendMessage(fmessages, did, ir.finni.graff.GraffForward.isNoAuthor(), ir.finni.graff.GraffForward.isNoAuthor() && ir.finni.graff.GraffForward.isNoCaption(), notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams()); // Graff: special forward
+                    }
                 }
                 fragment.finishFragment();
                 createUndoView();

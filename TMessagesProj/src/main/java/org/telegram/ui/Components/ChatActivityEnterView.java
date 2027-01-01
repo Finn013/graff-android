@@ -12472,6 +12472,16 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (checkPremiumAnimatedEmoji(currentAccount, dialog_id, parentFragment, null, message)) {
                 return;
             }
+            if (ir.finni.graff.GraffForward.sendCommentAfter(delegate != null && delegate.hasForwardingMessages(), message, scheduleDate, isInScheduleMode(), payStars)) { // Graff: comment after the forward
+                if (messageEditText != null) {
+                    messageEditText.setText("");
+                }
+                delegate.onMessageSend(null, notify, scheduleDate, scheduleRepeatPeriod, payStars);
+                processSendingText(message, notify, scheduleDate, scheduleRepeatPeriod, payStars);
+                lastTypingTimeSend = 0;
+                updateSendButtonPaid();
+                return;
+            }
             if (processSendingText(message, notify, scheduleDate, scheduleRepeatPeriod, payStars)) {
                 if (isAgentModelBarShown() && messageEditText != null && keyboardVisible) {
                     // [AGENT-MODEL] the agent's answer is read next, not typed after: the keyboard goes once the message has
