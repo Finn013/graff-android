@@ -202,6 +202,8 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asButton(ID_BUBBLE_IN, GraffStrings.BUBBLE_IN_COLOR, bubbleColorName(GraffConfig.getBubbleInColor())));
         items.add(UItem.asShadow(chatInfo()));
 
+        GraffToolsSection.fill(this, items);
+
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
         items.add(UItem.asButton(ID_DELETED_MODE, GraffStrings.DELETED_MODE, deletedModeName(GraffConfig.getDeletedMode())));
         items.add(UItem.asButton(ID_DELETED_LABEL, GraffStrings.DELETED_LABEL, GraffConfig.getDeletedLabel()));
@@ -663,7 +665,7 @@ public class GraffSettingsActivity extends BaseFragment {
             presentFragment(new LanguageSelectActivity());
             return;
         }
-        if (onMessagesClick(item, view) || onFeatureClick(item, view) || onFilesClick(item, view) || onChatClick(item, view)) {
+        if (onMessagesClick(item, view) || onFeatureClick(item, view) || onFilesClick(item, view) || onChatClick(item, view) || GraffToolsSection.onClick(this, item, view)) {
             return;
         }
         boolean value;

@@ -412,4 +412,30 @@ public final class GraffConfig {
     public static void setDownloadBoost(boolean value) {
         putBoolean(KEY_DOWNLOAD_BOOST, value);
     }
+
+    // --- Message tools and forwarding (items 30-47, see GraffToolsSection) ---
+
+    /** Generic boolean flag of the tools sections (key, default). */
+    public static boolean getFlag(String key, boolean def) {
+        return getPreferences().getBoolean(key, def);
+    }
+
+    public static void setFlag(String key, boolean value) {
+        putBoolean(key, value);
+    }
+
+    public static String getString(String key, String def) {
+        return getPreferences().getString(key, def);
+    }
+
+    public static void setString(String key, String value) {
+        getPreferences().edit().putString(key, value == null ? "" : value).apply();
+    }
+
+    public static final String KEY_RECENT_CHATS = "recent_chats_panel";
+
+    /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
+    public static boolean isRecentChatsPanel() {
+        return getFlag(KEY_RECENT_CHATS, true);
+    }
 }

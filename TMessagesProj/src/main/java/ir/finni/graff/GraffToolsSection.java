@@ -1,0 +1,113 @@
+package ir.finni.graff;
+
+import android.view.View;
+
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Cells.TextCheckCell;
+import org.telegram.ui.Components.UItem;
+
+import java.util.ArrayList;
+
+/**
+ * The "Message tools" and "Forwarding" sections of the Graff settings (items 30-47).
+ * Kept apart from GraffSettingsActivity: every feature registers its toggle or button here.
+ */
+public final class GraffToolsSection {
+
+    public static final int SECTION_TOOLS = 0;
+    public static final int SECTION_FORWARD = 1;
+
+    /** A row of a section: an on/off flag or a button. Ids are 200..299. */
+    public static final class Entry {
+        final int section;
+        final int id;
+        final String title;
+        final String key;
+        final boolean def;
+        final Utilities.Callback<BaseFragment> onClick;
+        final Utilities.Callback0Return<String> value;
+
+        Entry(int section, int id, String title, String key, boolean def, Utilities.Callback<BaseFragment> onClick, Utilities.Callback0Return<String> value) {
+            this.section = section;
+            this.id = id;
+            this.title = title;
+            this.key = key;
+            this.def = def;
+            this.onClick = onClick;
+            this.value = value;
+        }
+    }
+
+    private static final ArrayList<Entry> ENTRIES = new ArrayList<>();
+    private static final ArrayList<String>[] INFO = new ArrayList[]{new ArrayList<String>(), new ArrayList<String>()};
+
+    static {
+        toggle(SECTION_TOOLS, 200, GraffStrings.RECENT_CHATS_PANEL, GraffConfig.KEY_RECENT_CHATS, true, GraffStrings.RECENT_CHATS_INFO);
+    }
+
+    private GraffToolsSection() {
+    }
+
+    private static void toggle(int section, int id, String title, String key, boolean def, String info) {
+        ENTRIES.add(new Entry(section, id, title, key, def, null, null));
+        if (info != null) {
+            INFO[section].add(info);
+        }
+    }
+
+    private static void button(int section, int id, String title, Utilities.Callback<BaseFragment> onClick, Utilities.Callback0Return<String> value, String info) {
+        ENTRIES.add(new Entry(section, id, title, null, false, onClick, value));
+        if (info != null) {
+            INFO[section].add(info);
+        }
+    }
+
+    public static void fill(BaseFragment fragment, ArrayList<UItem> items) {
+        fillSection(items, SECTION_TOOLS, GraffStrings.TOOLS_HEADER);
+        fillSection(items, SECTION_FORWARD, GraffStrings.FORWARD_HEADER);
+    }
+
+    private static void fillSection(ArrayList<UItem> items, int section, String header) {
+        boolean any = false;
+        for (Entry e : ENTRIES) {
+            if (e.section != section) {
+                continue;
+            }
+            if (!any) {
+                items.add(UItem.asHeader(header));
+                any = true;
+            }
+            if (e.key != null) {
+                items.add(UItem.asCheck(e.id, e.title).setChecked(GraffConfig.getFlag(e.key, e.def)));
+            } else if (e.value != null) {
+                items.add(UItem.asButton(e.id, e.title, e.value.run()));
+            } else {
+                items.add(UItem.asButton(e.id, e.title));
+            }
+        }
+        if (any) {
+            items.add(UItem.asShadow(INFO[section].isEmpty() ? null : android.text.TextUtils.join("\n\n", INFO[section])));
+        }
+    }
+
+    /** Returns true if the click was one of the tools rows. */
+    public static boolean onClick(BaseFragment fragment, UItem item, View view) {
+        for (Entry e : ENTRIES) {
+            if (e.id != item.id) {
+                continue;
+            }
+            if (e.key != null) {
+                boolean value = !GraffConfig.getFlag(e.key, e.def);
+                GraffConfig.setFlag(e.key, value);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(value);
+                }
+            } else if (e.onClick != null) {
+                e.onClick.run(fragment);
+            }
+            return true;
+        }
+        return false;
+    }
+}

@@ -4120,8 +4120,8 @@ public class ChatActivity extends BaseFragment implements
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/help", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 } else if (id == bot_settings) {
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/settings", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                } else if (id == ir.finni.graff.GraffChatMenu.ALL_MEDIA) { // Graff: all media of the chat
-                    ir.finni.graff.GraffChatMenu.openAllMedia(ChatActivity.this, dialog_id);
+                } else if (ir.finni.graff.GraffChatMenu.onItem(ChatActivity.this, id)) { // Graff: chat menu items
+                    // handled by Graff
                 } else if (id == search) {
                     openSearchWithText(isSupportedTags() ? "" : null);
                 } else if (id == translate) {
@@ -4532,9 +4532,7 @@ public class ChatActivity extends BaseFragment implements
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
             }
-            if (ir.finni.graff.GraffChatMenu.showAllMedia(dialog_id)) { // Graff: all media of the chat
-                headerItem.lazilyAddSubItem(ir.finni.graff.GraffChatMenu.ALL_MEDIA, R.drawable.msg_media, ir.finni.graff.GraffStrings.ALL_MEDIA);
-            }
+            ir.finni.graff.GraffChatMenu.addItems(ChatActivity.this, headerItem); // Graff: chat menu items
             if (ChatObject.isBoostSupported(currentChat) && (getUserConfig().isPremium() || ChatObject.isBoosted(chatInfo) || ChatObject.hasAdminRights(currentChat))) {
                 RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
                 headerItem.lazilyAddSubItem(boost_group, drawable, LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
@@ -31775,6 +31773,7 @@ public class ChatActivity extends BaseFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        ir.finni.graff.GraffRecentChats.onOpen(currentAccount, dialog_id); // Graff: recent chats
         checkShowBlur(false);
         activityResumeTime = System.currentTimeMillis();
         if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
@@ -36406,6 +36405,10 @@ public class ChatActivity extends BaseFragment implements
             case OPTION_FACT_CHECK: {
                 MessageObject msg = selectedObjectGroup != null ? selectedObjectGroup.findPrimaryMessageObject() : selectedObject;
                 FactCheckController.getInstance(currentAccount).openFactCheckEditor(getContext(), getResourceProvider(), msg, false);
+                break;
+            }
+            default: { // Graff: message tools
+                ir.finni.graff.GraffMessageMenu.onOption(this, option, selectedObject, selectedObjectGroup);
                 break;
             }
             case ir.finni.graff.messages.GraffEditedMessages.OPTION_EDIT_HISTORY: { // Graff: edit history
@@ -48399,6 +48402,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         ir.finni.graff.messages.GraffEditedMessages.addMenuOption(message, icons, items, options); // Graff: edit history
+        ir.finni.graff.GraffMessageMenu.addOptions(this, message, icons, items, options); // Graff: message tools
 
         if (showWelcomeMessageRevertOption(primaryMessage)) {
             items.add(getString(R.string.WelcomeMessageRevert));

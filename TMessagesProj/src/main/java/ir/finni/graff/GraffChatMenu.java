@@ -2,20 +2,52 @@ package ir.finni.graff;
 
 import android.os.Bundle;
 
+import org.telegram.messenger.R;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.MediaActivity;
 
-/** Extra items of the chat "three dots" menu. */
+/** Extra items of the chat "three dots" menu (ids 990..999; ChatActivity ids end below 100). */
 public final class GraffChatMenu {
 
-    /** Menu id of "All media of the chat" (ChatActivity ids end below 100). */
+    /** Menu id of "All media of the chat". */
     public static final int ALL_MEDIA = 990;
+    /** Item 30: strip of recently opened chats. */
+    public static final int RECENT_CHATS = 991;
 
     private GraffChatMenu() {
     }
 
     public static boolean showAllMedia(long dialogId) {
         return dialogId != 0 && GraffConfig.isChatMediaMenu();
+    }
+
+    /** Hook where ChatActivity fills its header menu. */
+    public static void addItems(ChatActivity fragment, ActionBarMenuItem headerItem) {
+        if (headerItem == null) {
+            return;
+        }
+        long dialogId = fragment.getDialogId();
+        if (showAllMedia(dialogId)) {
+            headerItem.lazilyAddSubItem(ALL_MEDIA, R.drawable.msg_media, GraffStrings.ALL_MEDIA);
+        }
+        if (GraffConfig.isRecentChatsPanel() && fragment.getChatMode() == 0) {
+            headerItem.lazilyAddSubItem(RECENT_CHATS, R.drawable.msg_recent, GraffStrings.RECENT_CHATS);
+        }
+    }
+
+    /** Hook in the header menu click handler; true if the id was a Graff item. */
+    public static boolean onItem(ChatActivity fragment, int id) {
+        switch (id) {
+            case ALL_MEDIA:
+                openAllMedia(fragment, fragment.getDialogId());
+                return true;
+            case RECENT_CHATS:
+                GraffRecentChats.show(fragment);
+                return true;
+        }
+        return false;
     }
 
     /** Opens upstream's shared media page (photos, videos, files, links, music, voice, GIFs) of the dialog. */
