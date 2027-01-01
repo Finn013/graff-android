@@ -5861,7 +5861,7 @@ public class Theme {
         // SparseIntArray is never mutated while it is being read (a concurrent put corrupts its key order)
         final SparseIntArray colors = currentColorsNoAccent.clone();
         boolean gradientIcons = true;
-        ThemeAccent accent = currentTheme.getAccent(false);
+        ThemeAccent accent = ir.finni.graff.GraffMonet.accent(currentTheme, currentTheme.getAccent(false)); // Graff: Material You
         if (accent != null) {
             gradientIcons = accent.fillAccentColors(currentColorsNoAccent, colors);
         }
