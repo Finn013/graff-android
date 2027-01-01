@@ -1663,6 +1663,9 @@ public class UndoView extends FrameLayout implements Theme.Colorable {
             animatorSet.setDuration(180);
             animatorSet.start();
         }
+        if (ir.finni.graff.GraffNoVibration.skipUndo(action)) { // Graff: no 5-second undo
+            hide(true, 0);
+        }
     }
 
     private int enterOffsetMargin = AndroidUtilities.dp(8);

@@ -62,6 +62,8 @@ public final class GraffToolsSection {
         toggle(SECTION_TOOLS, 216, GraffStrings.MASS_DELETE_FLAG, GraffConfig.KEY_MASS_DELETE, true, GraffStrings.MASS_DELETE_INFO);
         toggle(SECTION_TOOLS, 217, GraffStrings.SELECTION_TOOLS_FLAG, GraffConfig.KEY_SELECTION_TOOLS, true, GraffStrings.SELECTION_INFO);
         toggle(SECTION_TOOLS, 218, GraffStrings.MEMBERS_FILTER_FLAG, GraffConfig.KEY_MEMBER_FILTERS, true, GraffStrings.MEMBERS_INFO);
+        toggle(SECTION_TOOLS, 219, GraffStrings.NO_VIBRATION, GraffConfig.KEY_NO_VIBRATION, false, null);
+        toggle(SECTION_TOOLS, 220, GraffStrings.SKIP_UNDO, GraffConfig.KEY_SKIP_UNDO, false, GraffStrings.NO_VIBRATION_INFO);
     }
 
     private GraffToolsSection() {

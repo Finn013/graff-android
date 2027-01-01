@@ -449,6 +449,8 @@ public final class GraffConfig {
     public static final String KEY_MASS_DELETE = "mass_delete_enabled";
     public static final String KEY_SELECTION_TOOLS = "selection_tools_enabled";
     public static final String KEY_MEMBER_FILTERS = "member_filters_enabled";
+    public static final String KEY_NO_VIBRATION = "no_vibration";
+    public static final String KEY_SKIP_UNDO = "skip_undo_delete";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {

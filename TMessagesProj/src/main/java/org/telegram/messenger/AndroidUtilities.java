@@ -6579,6 +6579,7 @@ public class AndroidUtilities {
     }
 
     public static void vibrateCursor(View view) {
+        if (ir.finni.graff.GraffNoVibration.isOn()) return; // Graff: no vibration
         try {
             if (view == null || view.getContext() == null) return;
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
@@ -6588,6 +6589,7 @@ public class AndroidUtilities {
     }
 
     public static void vibrate(View view) {
+        if (ir.finni.graff.GraffNoVibration.isOn()) return; // Graff: no vibration
         try {
             if (view == null || view.getContext() == null) return;
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
