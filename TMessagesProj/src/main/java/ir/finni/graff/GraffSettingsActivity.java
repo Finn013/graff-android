@@ -90,6 +90,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_AUTO_DELETE = 91;
     private static final int ID_BUBBLE_OUT = 92;
     private static final int ID_BUBBLE_IN = 93;
+    private static final int ID_COLLAPSE_LONG = 94;
     private static final int ID_VOICE_ENHANCE = 100;
     private static final int ID_VOICE_RECORDER_SETTINGS = 101;
     private static final int ID_VOICE_CHANGER = 102;
@@ -194,6 +195,7 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asHeader(GraffStrings.CHAT_HEADER));
         items.add(UItem.asCheck(ID_CHAT_MEDIA_MENU, GraffStrings.CHAT_MEDIA_MENU).setChecked(GraffConfig.isChatMediaMenu()));
         items.add(UItem.asButton(ID_AUTO_DELETE, GraffStrings.AUTO_DELETE, autoDeleteName(GraffAutoDelete.current(currentAccount))));
+        items.add(UItem.asCheck(ID_COLLAPSE_LONG, GraffStrings.COLLAPSE_LONG).setChecked(GraffConfig.isCollapseLongMessages()));
         items.add(UItem.asButton(ID_BUBBLE_OUT, GraffStrings.BUBBLE_OUT_COLOR, bubbleColorName(GraffConfig.getBubbleOutColor())));
         items.add(UItem.asButton(ID_BUBBLE_IN, GraffStrings.BUBBLE_IN_COLOR, bubbleColorName(GraffConfig.getBubbleInColor())));
         items.add(UItem.asShadow(chatInfo()));
@@ -523,7 +525,7 @@ public class GraffSettingsActivity extends BaseFragment {
     }
 
     private static String chatInfo() {
-        return GraffStrings.CHAT_INFO_MEDIA + "\n\n" + GraffStrings.AUTO_DELETE_INFO + "\n\n" + GraffStrings.BUBBLE_INFO;
+        return GraffStrings.CHAT_INFO_MEDIA + "\n\n" + GraffStrings.AUTO_DELETE_INFO + "\n\n" + GraffStrings.COLLAPSE_INFO + "\n\n" + GraffStrings.BUBBLE_INFO;
     }
 
     private static String bubbleColorName(int color) {
@@ -610,6 +612,9 @@ public class GraffSettingsActivity extends BaseFragment {
                     builder.setNegativeButton(GraffStrings.CANCEL, null);
                     showDialog(builder.create());
                 }
+                return true;
+            case ID_COLLAPSE_LONG:
+                toggle(view, !GraffConfig.isCollapseLongMessages(), GraffConfig::setCollapseLongMessages);
                 return true;
             case ID_BUBBLE_OUT:
                 showBubbleColorDialog(GraffStrings.BUBBLE_OUT_COLOR, GraffConfig::setBubbleOutColor);

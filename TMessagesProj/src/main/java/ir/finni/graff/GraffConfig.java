@@ -380,6 +380,17 @@ public final class GraffConfig {
         getPreferences().edit().putInt(KEY_BUBBLE_IN_COLOR, value).apply();
     }
 
+    private static final String KEY_COLLAPSE_LONG = "collapse_long_messages";
+
+    /** Show long text messages cut with "Show in full". Off by default. */
+    public static boolean isCollapseLongMessages() {
+        return getPreferences().getBoolean(KEY_COLLAPSE_LONG, false);
+    }
+
+    public static void setCollapseLongMessages(boolean value) {
+        putBoolean(KEY_COLLAPSE_LONG, value);
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */

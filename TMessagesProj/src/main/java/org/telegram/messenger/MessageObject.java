@@ -9192,6 +9192,7 @@ public class MessageObject {
             return;
         }
         boolean hasUrls = applyEntities();
+        messageText = ir.finni.graff.GraffCollapse.collapse(this, messageText); // Graff: collapse long messages
         boolean noforwards = messageOwner != null && messageOwner.noforwards;
         if (!noforwards) {
             final long dialogId = getDialogId();

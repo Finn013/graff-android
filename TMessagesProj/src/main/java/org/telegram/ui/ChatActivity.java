@@ -42911,6 +42911,10 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void didPressUrl(ChatMessageCell cell, final CharacterStyle url, boolean longPress) {
+            if (!longPress && ir.finni.graff.GraffCollapse.onClick(url, cell.getMessageObject())) { // Graff: "show in full"
+                updateMessageAnimated(cell.getMessageObject(), false);
+                return;
+            }
             if (!longPress && messageMetricsView != null) messageMetricsView.feedLink(cell.getMessageObject(), feedUrl(url));
             didPressMessageUrl(url, longPress, cell.getMessageObject(), cell);
         }
