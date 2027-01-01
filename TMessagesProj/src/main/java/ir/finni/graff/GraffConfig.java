@@ -447,6 +447,7 @@ public final class GraffConfig {
     public static final String KEY_REPLACER = "text_replacer_enabled";
     public static final String KEY_REPLACER_LIST = "text_replacer_list";
     public static final String KEY_MASS_DELETE = "mass_delete_enabled";
+    public static final String KEY_SELECTION_TOOLS = "selection_tools_enabled";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {

@@ -11113,6 +11113,7 @@ public class ChatActivity extends BaseFragment implements
         actionMode.setItemVisibility(delete, cantDeleteMessagesCount == 0 ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(tag_message, getUserConfig().isPremium() ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(share, View.GONE);
+        ir.finni.graff.GraffSelection.addActionModeItem(this, actionMode, actionModeViews); // Graff: selection tools
     }
 
     private void hideTagSelector() {
@@ -49127,6 +49128,16 @@ public class ChatActivity extends BaseFragment implements
         sponsoredAbout.addView(infoText, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL));
 
         return sponsoredAbout;
+    }
+
+    public ArrayList<MessageObject> graffGetSelectedMessages() { // Graff: selection tools
+        ArrayList<MessageObject> list = new ArrayList<>();
+        for (int a = 1; a >= 0; a--) {
+            for (int i = 0; i < selectedMessagesIds[a].size(); i++) {
+                list.add(selectedMessagesIds[a].valueAt(i));
+            }
+        }
+        return list;
     }
 
     public boolean isPeerNoForwards() {

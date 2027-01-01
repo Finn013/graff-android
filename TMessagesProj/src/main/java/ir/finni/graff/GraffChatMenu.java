@@ -70,6 +70,9 @@ public final class GraffChatMenu {
             case MASS_DELETE:
                 GraffMassDelete.confirm(fragment);
                 return true;
+            case GraffSelection.ACTION_ID:
+                GraffSelection.show(fragment);
+                return true;
         }
         return false;
     }

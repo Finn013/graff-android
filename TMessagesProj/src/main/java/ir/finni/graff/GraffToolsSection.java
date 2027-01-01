@@ -60,6 +60,7 @@ public final class GraffToolsSection {
         toggle(SECTION_TOOLS, 214, GraffStrings.REPLACER_FLAG, GraffConfig.KEY_REPLACER, false, null);
         button(SECTION_TOOLS, 215, GraffStrings.REPLACER_LIST, GraffTextReplacer::editList, () -> String.valueOf(GraffTextReplacer.count()), GraffStrings.REPLACER_INFO);
         toggle(SECTION_TOOLS, 216, GraffStrings.MASS_DELETE_FLAG, GraffConfig.KEY_MASS_DELETE, true, GraffStrings.MASS_DELETE_INFO);
+        toggle(SECTION_TOOLS, 217, GraffStrings.SELECTION_TOOLS_FLAG, GraffConfig.KEY_SELECTION_TOOLS, true, GraffStrings.SELECTION_INFO);
     }
 
     private GraffToolsSection() {
