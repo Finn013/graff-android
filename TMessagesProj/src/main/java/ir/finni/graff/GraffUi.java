@@ -15,6 +15,7 @@ public final class GraffUi {
     }
 
     static void register() {
+        GraffMainMenu.register();
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 300, GraffStrings.TABS_HIDE_ALL, GraffConfig.KEY_TABS_HIDE_ALL, false, null, GraffUi::refreshTabs);
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 301, GraffStrings.TABS_BOTTOM, GraffConfig.KEY_TABS_BOTTOM, false, null, GraffUi::refreshTabs);
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 302, GraffStrings.TABS_NO_COUNTERS, GraffConfig.KEY_TABS_NO_COUNTERS, false, GraffStrings.TABS_INFO, GraffUi::refreshTabs);

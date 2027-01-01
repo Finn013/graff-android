@@ -13613,7 +13613,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         } else {
             isCurrentThemeDark = Theme.isCurrentThemeDark();
         }
-        io.add(isCurrentThemeDark ? R.drawable.menu_day_mode_24 : R.drawable.menu_night_mode_24,
+        if (ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.THEME)) io.add(isCurrentThemeDark ? R.drawable.menu_day_mode_24 : R.drawable.menu_night_mode_24, // Graff: main menu items
                 getString(isCurrentThemeDark ? R.string.SwitchThemeToDay : R.string.SwitchThemeToNight), () -> {
             if (switchingTheme) {
                 return;
@@ -13649,18 +13649,18 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             });
         });
         io.addGap();
-        io.add(R.drawable.msg_contacts, getString(R.string.Contacts), () -> {
+        if (ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.CONTACTS)) io.add(R.drawable.msg_contacts, getString(R.string.Contacts), () -> { // Graff: main menu items
             presentFragment(new ContactsActivity(null));
         });
-        io.add(R.drawable.msg_calls, getString(R.string.Calls), () -> {
+        if (ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.CALLS)) io.add(R.drawable.msg_calls, getString(R.string.Calls), () -> { // Graff: main menu items
             presentFragment(new CallLogActivity());
         });
         io.addGap();
-        io.add(R.drawable.outline_groups_24, getString(R.string.NewGroup), () -> {
+        if (ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.NEW_GROUP)) io.add(R.drawable.outline_groups_24, getString(R.string.NewGroup), () -> { // Graff: main menu items
             Bundle args = new Bundle();
             presentFragment(new GroupCreateActivity(args));
         });
-        io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {
+        if (ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.SAVED)) io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> { // Graff: main menu items
             Bundle args = new Bundle();
             args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
             presentFragment(new ChatActivity(args));
@@ -13668,6 +13668,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (ApplicationLoader.applicationLoaderInstance != null) {
             ApplicationLoader.applicationLoaderInstance.addItemOptions(io);
         }
+        if (ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.BOTS)) // Graff: main menu items
         if (getMessagesController().config.walletAvailable.get()) {
             io.add(R.drawable.ic_gram, LocaleController.getString(R.string.WalletAttachMoney), () -> {
                 presentFragment(new WalletActivity());
@@ -13698,12 +13699,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
             }
         }
-        if (getMessagesController().callsTabShown()) {
+        if (getMessagesController().callsTabShown() && ir.finni.graff.GraffMainMenu.show(ir.finni.graff.GraffMainMenu.SETTINGS)) { // Graff: main menu items
             io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
                 presentFragment(new SettingsActivity());
             });
         }
 
+        ir.finni.graff.GraffMainMenu.addItems(this, io); // Graff: main menu items
         ir.finni.graff.GraffFavoriteChats.addMenuItem(this, io); // Graff: favorite chats
         if (ir.finni.graff.GraffMarkRead.isEnabled()) io.add(R.drawable.msg_markread, ir.finni.graff.GraffStrings.MARK_ALL_READ, () -> ir.finni.graff.GraffMarkRead.confirm(this, this::markDialogsAsRead)); // Graff: read all chats
         if (proxyMenuSubItem != null) {
