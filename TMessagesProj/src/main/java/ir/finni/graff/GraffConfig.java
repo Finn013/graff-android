@@ -391,6 +391,17 @@ public final class GraffConfig {
         putBoolean(KEY_COLLAPSE_LONG, value);
     }
 
+    private static final String KEY_PINCH_TEXT_SIZE = "pinch_text_size";
+
+    /** Pinch in a chat to change the message text size. Off by default. */
+    public static boolean isPinchTextSize() {
+        return getPreferences().getBoolean(KEY_PINCH_TEXT_SIZE, false);
+    }
+
+    public static void setPinchTextSize(boolean value) {
+        putBoolean(KEY_PINCH_TEXT_SIZE, value);
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */

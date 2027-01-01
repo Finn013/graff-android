@@ -4926,6 +4926,9 @@ public class ChatActivity extends BaseFragment implements
 
             @Override
             public boolean onInterceptTouchEvent(MotionEvent e) {
+                if (ir.finni.graff.GraffPinch.onTouchEvent(this, e)) { // Graff: pinch to zoom text
+                    return true;
+                }
                 textSelectionHelper.checkSelectionCancel(e);
                 if (isFastScrollAnimationRunning()) {
                     return false;
@@ -5247,6 +5250,9 @@ public class ChatActivity extends BaseFragment implements
 
             @Override
             public boolean onTouchEvent(MotionEvent e) {
+                if (ir.finni.graff.GraffPinch.onTouchEvent(this, e)) { // Graff: pinch to zoom text
+                    return true;
+                }
                 textSelectionHelper.checkSelectionCancel(e);
                 if (e.getAction() == MotionEvent.ACTION_DOWN) {
                     scrollByTouch = true;
