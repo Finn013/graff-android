@@ -149,6 +149,7 @@ final class AudioCapture {
             if (audioRecord.getState() != AudioRecord.STATE_INITIALIZED) {
                 throw new IllegalStateException("Unable to initialize AudioRecord");
             }
+            ir.finni.graff.GraffVoice.attach(audioRecord); // Graff: noise suppression
             audioRecord.startRecording();
             if (audioRecord.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
                 throw new IllegalStateException("Unable to start AudioRecord");
@@ -218,6 +219,7 @@ final class AudioCapture {
             } catch (Throwable error) {
                 if (failure == null) failure = asException(error);
             } finally {
+                ir.finni.graff.GraffVoice.detach(audioRecord); // Graff
                 audioRecord.release();
                 audioRecord = null;
             }

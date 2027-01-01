@@ -337,6 +337,17 @@ public final class GraffConfig {
         putBoolean(KEY_CHAT_MEDIA_MENU, value);
     }
 
+    private static final String KEY_VOICE_ENHANCE = "voice_enhance";
+
+    /** Phone noise suppression / echo cancelling / gain control while recording voice and round messages. Off by default. */
+    public static boolean isVoiceEnhance() {
+        return getPreferences().getBoolean(KEY_VOICE_ENHANCE, false);
+    }
+
+    public static void setVoiceEnhance(boolean value) {
+        putBoolean(KEY_VOICE_ENHANCE, value);
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */

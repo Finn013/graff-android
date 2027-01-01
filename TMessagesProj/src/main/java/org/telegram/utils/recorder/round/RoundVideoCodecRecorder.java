@@ -386,6 +386,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
         audioRecord = new AudioRecord(MediaRecorder.AudioSource.CAMCORDER, AUDIO_SAMPLE_RATE,
                 AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, audioBufferSize);
         if (audioRecord.getState() != AudioRecord.STATE_INITIALIZED) throw new IllegalStateException("Unable to initialize AudioRecord");
+        ir.finni.graff.GraffVoice.attach(audioRecord); // Graff: noise suppression
     }
 
     private void drainVideo() {
@@ -822,7 +823,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
         started = false;
         audioReadyListener = null;
         videoReadyListener = null;
-        if (audioRecord != null) { audioRecord.release(); audioRecord = null; }
+        if (audioRecord != null) { ir.finni.graff.GraffVoice.detach(audioRecord); audioRecord.release(); audioRecord = null; } // Graff: detach
         if (videoInputSurface != null) { videoInputSurface.release(); videoInputSurface = null; }
         releaseCodec(videoCodec);
         releaseCodec(audioCodec);
