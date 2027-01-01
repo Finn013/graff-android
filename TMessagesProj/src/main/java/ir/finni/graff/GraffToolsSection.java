@@ -66,6 +66,7 @@ public final class GraffToolsSection {
         toggle(SECTION_TOOLS, 220, GraffStrings.SKIP_UNDO, GraffConfig.KEY_SKIP_UNDO, false, GraffStrings.NO_VIBRATION_INFO);
         toggle(SECTION_FORWARD, 240, GraffStrings.FWD_NO_AUTHOR, GraffConfig.KEY_FWD_NO_AUTHOR, false, null);
         toggle(SECTION_FORWARD, 241, GraffStrings.FWD_NO_CAPTION, GraffConfig.KEY_FWD_NO_CAPTION, false, GraffStrings.FWD_SPECIAL_INFO);
+        toggle(SECTION_FORWARD, 242, GraffStrings.FWD_MULTI_TAP, GraffConfig.KEY_FWD_MULTI_TAP, true, GraffStrings.FWD_MULTI_INFO);
     }
 
     private GraffToolsSection() {

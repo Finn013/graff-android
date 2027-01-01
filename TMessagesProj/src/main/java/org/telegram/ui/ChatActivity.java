@@ -36585,7 +36585,7 @@ public class ChatActivity extends BaseFragment implements
                         params.suggestionParams = messageSuggestionParams;
                         getSendMessagesHelper().sendMessage(params);
                     }
-                    getSendMessagesHelper().sendMessage(fmessages, did, false, false, notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+                    getSendMessagesHelper().sendMessage(fmessages, did, ir.finni.graff.GraffForward.isNoAuthor(), ir.finni.graff.GraffForward.isNoAuthor() && ir.finni.graff.GraffForward.isNoCaption(), notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams()); // Graff: special forward
                 }
                 fragment.finishFragment();
                 createUndoView();

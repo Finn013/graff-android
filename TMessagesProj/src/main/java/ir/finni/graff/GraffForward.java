@@ -21,6 +21,16 @@ public final class GraffForward {
         return GraffConfig.getFlag(GraffConfig.KEY_FWD_NO_CAPTION, false);
     }
 
+    /** Item 45: in the forward picker a tap selects chats (several at once), sending is by the button. */
+    public static boolean isMultiByTap() {
+        return GraffConfig.getFlag(GraffConfig.KEY_FWD_MULTI_TAP, true);
+    }
+
+    /** Item 46: when forwarding to chats picked in the list, the comment goes after the messages. */
+    public static boolean isCommentAfter() {
+        return GraffConfig.getFlag(GraffConfig.KEY_FWD_COMMENT_AFTER, false);
+    }
+
     /** Hook in the MessagePreviewParams constructor. */
     public static void applyDefaults(MessagePreviewParams params) {
         if (params == null || params.noforwards || params.isSecret) {

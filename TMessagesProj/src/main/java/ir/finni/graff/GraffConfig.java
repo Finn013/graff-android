@@ -453,6 +453,8 @@ public final class GraffConfig {
     public static final String KEY_SKIP_UNDO = "skip_undo_delete";
     public static final String KEY_FWD_NO_AUTHOR = "forward_no_author";
     public static final String KEY_FWD_NO_CAPTION = "forward_no_caption";
+    public static final String KEY_FWD_MULTI_TAP = "forward_multi_tap";
+    public static final String KEY_FWD_COMMENT_AFTER = "forward_comment_after";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {
