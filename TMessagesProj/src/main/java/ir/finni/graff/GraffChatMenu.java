@@ -21,6 +21,8 @@ public final class GraffChatMenu {
     public static final int CHAT_NOTE = 993;
     /** Item 40: delete all my messages in the chat. */
     public static final int MASS_DELETE = 994;
+    /** Item 42: member filters of a supergroup (995 is the selection button). */
+    public static final int MEMBERS = 996;
 
     private GraffChatMenu() {
     }
@@ -50,6 +52,9 @@ public final class GraffChatMenu {
         if (GraffMassDelete.canShow(fragment)) {
             headerItem.lazilyAddSubItem(MASS_DELETE, R.drawable.msg_delete, GraffStrings.MASS_DELETE);
         }
+        if (GraffMembers.canShow(fragment)) {
+            headerItem.lazilyAddSubItem(MEMBERS, R.drawable.msg_groups, GraffStrings.MEMBERS_FILTER);
+        }
     }
 
     /** Hook in the header menu click handler; true if the id was a Graff item. */
@@ -69,6 +74,9 @@ public final class GraffChatMenu {
                 return true;
             case MASS_DELETE:
                 GraffMassDelete.confirm(fragment);
+                return true;
+            case MEMBERS:
+                GraffMembers.show(fragment);
                 return true;
             case GraffSelection.ACTION_ID:
                 GraffSelection.show(fragment);
