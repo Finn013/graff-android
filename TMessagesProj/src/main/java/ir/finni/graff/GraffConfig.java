@@ -441,6 +441,9 @@ public final class GraffConfig {
     public static final String KEY_QUICK_REPLY = "quick_reply_enabled";
     public static final String KEY_REPEAT = "repeat_enabled";
     public static final String KEY_DETAILS = "details_enabled";
+    public static final String KEY_TRANSLATE = "translate_google_enabled";
+    public static final String KEY_TRANSLATE_TO = "translate_to";
+    public static final String KEY_TRANSLATE_OUT = "translate_out";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {

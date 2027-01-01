@@ -18,6 +18,7 @@ public final class GraffInputTools {
 
     public static final int MENU_UNDO = 0x47460001;
     public static final int MENU_REDO = 0x47460002;
+    public static final int MENU_TRANSLATE = 0x47460003;
 
     private static final int MAX = 50;
     private static final long MERGE_MS = 1000;
@@ -117,6 +118,12 @@ public final class GraffInputTools {
 
     /** Hook in EditTextCaption's action mode: adds "Undo" / "Redo" to the selection menu. */
     public static void onCreateActionMode(EditText editText, Menu menu) {
+        try {
+            if (GraffTranslator.isEnabled() && editText.length() > 0 && menu.findItem(MENU_TRANSLATE) == null) {
+                menu.add(Menu.NONE, MENU_TRANSLATE, 202, GraffStrings.TRANSLATE_INPUT + " \u2192 " + GraffTranslator.outgoingLang());
+            }
+        } catch (Exception ignore) {
+        }
         if (!GraffConfig.getFlag(GraffConfig.KEY_INPUT_UNDO, true)) {
             return;
         }
@@ -142,6 +149,9 @@ public final class GraffInputTools {
             return true;
         } else if (itemId == MENU_REDO) {
             redo(editText);
+            return true;
+        } else if (itemId == MENU_TRANSLATE) {
+            GraffTranslator.translateInput(editText);
             return true;
         }
         return false;

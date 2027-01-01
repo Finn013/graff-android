@@ -26,6 +26,7 @@ public final class GraffMessageMenu {
             GraffIds.addMenuOption(fragment, message, icons, items, options);
             GraffQuickReply.addMenuOption(fragment, message, icons, items, options);
             GraffMessageDetails.addMenuOptions(fragment, message, icons, items, options);
+            GraffTranslator.addMenuOption(fragment, message, icons, items, options);
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -58,6 +59,9 @@ public final class GraffMessageMenu {
                     return true;
                 case GraffMessageDetails.OPTION_DETAILS:
                     GraffMessageDetails.showDetails(fragment, message);
+                    return true;
+                case GraffTranslator.OPTION_TRANSLATE:
+                    GraffTranslator.translateMessage(fragment, message);
                     return true;
                 default:
                     return false;
