@@ -662,6 +662,18 @@
             android:name=".voip.CallNotificationSoundProvider"
             android:exported="true"/>
 
+        <!-- Graff: own folder Android/data/<package> in the system Files app -->
+        <provider
+            android:name="ir.finni.graff.GraffDocumentsProvider"
+            android:authorities="${applicationId}.graff.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <receiver android:name=".ChatsWidgetProvider" android:exported="false">
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/chats_widget_info" />

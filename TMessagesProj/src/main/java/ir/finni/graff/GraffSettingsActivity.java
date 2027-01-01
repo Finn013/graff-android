@@ -85,6 +85,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_DOWNLOAD_DIR = 81;
     private static final int ID_SAVE_STORIES = 82;
     private static final int ID_DOWNLOAD_MANAGER = 83;
+    private static final int ID_OPEN_APP_FOLDER = 84;
     private static final int ID_CHAT_MEDIA_MENU = 90;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
@@ -172,8 +173,9 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asButton(ID_DOWNLOAD_MANAGER, R.drawable.msg_download, GraffStrings.DOWNLOAD_MANAGER));
         items.add(UItem.asCheck(ID_KEEP_ORIGINAL_FILE_NAME, GraffStrings.KEEP_ORIGINAL_FILE_NAME).setChecked(GraffConfig.isKeepOriginalFileName()));
         items.add(UItem.asButton(ID_DOWNLOAD_DIR, GraffStrings.DOWNLOAD_DIR, downloadDirName()));
+        items.add(UItem.asButton(ID_OPEN_APP_FOLDER, R.drawable.msg_folders, GraffStrings.OPEN_APP_FOLDER));
         items.add(UItem.asCheck(ID_SAVE_STORIES, GraffStrings.SAVE_STORIES).setChecked(GraffConfig.isSaveStories()));
-        items.add(UItem.asShadow(GraffStrings.FILES_INFO + "\n\n" + GraffStrings.DOWNLOAD_DIR_INFO + "\n\n" + GraffStrings.SAVE_STORIES_INFO));
+        items.add(UItem.asShadow(GraffStrings.FILES_INFO + "\n\n" + GraffStrings.DOWNLOAD_DIR_INFO + "\n\n" + GraffStrings.OPEN_APP_FOLDER_INFO + "\n\n" + GraffStrings.SAVE_STORIES_INFO));
 
         items.add(UItem.asHeader(GraffStrings.CHAT_HEADER));
         items.add(UItem.asCheck(ID_CHAT_MEDIA_MENU, GraffStrings.CHAT_MEDIA_MENU).setChecked(GraffConfig.isChatMediaMenu()));
@@ -525,6 +527,11 @@ public class GraffSettingsActivity extends BaseFragment {
                 return true;
             case ID_DOWNLOAD_DIR:
                 showDownloadDirDialog();
+                return true;
+            case ID_OPEN_APP_FOLDER:
+                if (!GraffFiles.openAppFolder(getParentActivity())) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.error, GraffStrings.OPEN_APP_FOLDER_FAIL).show();
+                }
                 return true;
             case ID_DOWNLOAD_MANAGER:
                 presentFragment(new GraffDownloadsActivity());

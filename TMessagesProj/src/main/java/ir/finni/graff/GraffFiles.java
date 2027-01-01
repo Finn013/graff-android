@@ -97,4 +97,47 @@ public final class GraffFiles {
         }
         return result;
     }
+
+    /**
+     * Opens Graff's folder Android/data/<package> (GraffDocumentsProvider) in the system Files app;
+     * falls back to the system folder picker. Returns false if nothing could be opened.
+     */
+    public static boolean openAppFolder(android.app.Activity activity) {
+        if (activity == null) {
+            return false;
+        }
+        String authority = GraffDocumentsProvider.authority(activity);
+        android.net.Uri rootUri = android.provider.DocumentsContract.buildRootUri(authority, "graff");
+        android.net.Uri docUri = android.provider.DocumentsContract.buildDocumentUri(authority, GraffDocumentsProvider.rootDocumentId());
+        int grant = android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try {
+            android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+            intent.setDataAndType(rootUri, "vnd.android.document/root");
+            intent.addFlags(grant);
+            activity.startActivity(intent);
+            return true;
+        } catch (Throwable ignore) {
+        }
+        try {
+            android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+            intent.setDataAndType(docUri, android.provider.DocumentsContract.Document.MIME_TYPE_DIR);
+            intent.addFlags(grant);
+            activity.startActivity(intent);
+            return true;
+        } catch (Throwable ignore) {
+        }
+        try {
+            android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+            intent.setType("*/*");
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                intent.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, docUri);
+            }
+            activity.startActivity(intent);
+            return true;
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        return false;
+    }
 }
