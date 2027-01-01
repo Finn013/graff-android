@@ -69,6 +69,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_EDITS_CLEAR = 32;
     private static final int ID_FILTERS_ENABLED = 40;
     private static final int ID_FILTERS_LIST = 41;
+    private static final int ID_HIDE_SPONSORED = 50;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -131,6 +132,10 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asCheck(ID_GHOST_STORY_VIEWS, GraffStrings.GHOST_HIDE_STORY_VIEWS).setChecked(GraffConfig.isGhostHideStoryViews()));
         items.add(UItem.asCheck(ID_GHOST_ICON, GraffStrings.GHOST_ICON_MAIN).setChecked(GraffConfig.isGhostIconOnMain()));
         items.add(UItem.asShadow(GraffStrings.GHOST_INFO));
+
+        items.add(UItem.asHeader(GraffStrings.ADS_HEADER));
+        items.add(UItem.asCheck(ID_HIDE_SPONSORED, GraffStrings.HIDE_SPONSORED).setChecked(GraffConfig.isHideSponsored()));
+        items.add(UItem.asShadow(GraffStrings.ADS_INFO));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
         items.add(UItem.asButton(ID_DELETED_MODE, GraffStrings.DELETED_MODE, deletedModeName(GraffConfig.getDeletedMode())));
@@ -340,12 +345,31 @@ public class GraffSettingsActivity extends BaseFragment {
         return false;
     }
 
+    /** Flips a simple on/off setting and updates its cell. */
+    private void toggle(View view, boolean value, Utilities.Callback<Boolean> setter) {
+        setter.run(value);
+        if (view instanceof TextCheckCell) {
+            ((TextCheckCell) view).setChecked(value);
+        }
+        refreshList();
+    }
+
+    /** Returns true if the click was one of the feature toggles (ads, chats, media). */
+    private boolean onFeatureClick(UItem item, View view) {
+        switch (item.id) {
+            case ID_HIDE_SPONSORED:
+                toggle(view, !GraffConfig.isHideSponsored(), GraffConfig::setHideSponsored);
+                return true;
+        }
+        return false;
+    }
+
     private void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == ID_LANGUAGE) {
             presentFragment(new LanguageSelectActivity());
             return;
         }
-        if (onMessagesClick(item, view)) {
+        if (onMessagesClick(item, view) || onFeatureClick(item, view)) {
             return;
         }
         boolean value;

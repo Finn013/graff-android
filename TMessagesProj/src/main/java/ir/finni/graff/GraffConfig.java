@@ -213,4 +213,17 @@ public final class GraffConfig {
     public static void setFiltersList(String value) {
         getPreferences().edit().putString(KEY_FILTERS_LIST, value).apply();
     }
+
+    // --- Ads and junk ---
+
+    private static final String KEY_HIDE_SPONSORED = "hide_sponsored";
+
+    /** Do not load or show sponsored messages (channels, bots, video, search). On by default. */
+    public static boolean isHideSponsored() {
+        return getPreferences().getBoolean(KEY_HIDE_SPONSORED, true);
+    }
+
+    public static void setHideSponsored(boolean value) {
+        putBoolean(KEY_HIDE_SPONSORED, value);
+    }
 }

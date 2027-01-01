@@ -200,6 +200,7 @@ public static VideoAds make(
         if (UserConfig.getInstance(currentAccount).isPremium() && MessagesController.getInstance(currentAccount).isSponsoredDisabled()) {
             return;
         }
+        if (ir.finni.graff.GraffConfig.isHideSponsored()) return; // Graff: no video ads
 
         loading = true;
 
