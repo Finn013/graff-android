@@ -87,6 +87,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_DOWNLOAD_MANAGER = 83;
     private static final int ID_OPEN_APP_FOLDER = 84;
     private static final int ID_CHAT_MEDIA_MENU = 90;
+    private static final int ID_AUTO_DELETE = 91;
     private static final int ID_VOICE_ENHANCE = 100;
     private static final int ID_VOICE_RECORDER_SETTINGS = 101;
     private static final int ID_VOICE_CHANGER = 102;
@@ -190,6 +191,7 @@ public class GraffSettingsActivity extends BaseFragment {
 
         items.add(UItem.asHeader(GraffStrings.CHAT_HEADER));
         items.add(UItem.asCheck(ID_CHAT_MEDIA_MENU, GraffStrings.CHAT_MEDIA_MENU).setChecked(GraffConfig.isChatMediaMenu()));
+        items.add(UItem.asButton(ID_AUTO_DELETE, GraffStrings.AUTO_DELETE, autoDeleteName(GraffAutoDelete.current(currentAccount))));
         items.add(UItem.asShadow(chatInfo()));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
@@ -517,7 +519,18 @@ public class GraffSettingsActivity extends BaseFragment {
     }
 
     private static String chatInfo() {
-        return GraffStrings.CHAT_INFO_MEDIA;
+        return GraffStrings.CHAT_INFO_MEDIA + "\n\n" + GraffStrings.AUTO_DELETE_INFO;
+    }
+
+    private static String autoDeleteName(int minutes) {
+        if (minutes == 0) {
+            return GraffStrings.AUTO_DELETE_OFF;
+        } else if (minutes == GraffAutoDelete.PRESETS[1]) {
+            return GraffStrings.AUTO_DELETE_2D;
+        } else if (minutes == GraffAutoDelete.PRESETS[2]) {
+            return GraffStrings.AUTO_DELETE_7D;
+        }
+        return GraffStrings.AUTO_DELETE_OTHER + Math.max(1, minutes / (24 * 60)) + GraffStrings.AUTO_DELETE_DAYS;
     }
 
     /** Returns true if the click was in the "Chat" section. */
@@ -546,6 +559,19 @@ public class GraffSettingsActivity extends BaseFragment {
                 return true;
             case ID_VOICE_RECORDER_SETTINGS:
                 presentFragment(new org.telegram.ui.AudioRecorderSettingsActivity());
+                return true;
+            case ID_AUTO_DELETE:
+                if (getParentActivity() != null) {
+                    CharSequence[] names = {GraffStrings.AUTO_DELETE_OFF, GraffStrings.AUTO_DELETE_2D, GraffStrings.AUTO_DELETE_7D};
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+                    builder.setTitle(GraffStrings.AUTO_DELETE);
+                    builder.setItems(names, (dialog, which) -> {
+                        GraffAutoDelete.set(currentAccount, GraffAutoDelete.PRESETS[which]);
+                        refreshList();
+                    });
+                    builder.setNegativeButton(GraffStrings.CANCEL, null);
+                    showDialog(builder.create());
+                }
                 return true;
             case ID_CHAT_MEDIA_MENU:
                 toggle(view, !GraffConfig.isChatMediaMenu(), GraffConfig::setChatMediaMenu);
