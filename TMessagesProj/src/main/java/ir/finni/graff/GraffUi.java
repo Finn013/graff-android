@@ -18,6 +18,8 @@ public final class GraffUi {
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 300, GraffStrings.TABS_HIDE_ALL, GraffConfig.KEY_TABS_HIDE_ALL, false, null, GraffUi::refreshTabs);
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 301, GraffStrings.TABS_BOTTOM, GraffConfig.KEY_TABS_BOTTOM, false, null, GraffUi::refreshTabs);
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 302, GraffStrings.TABS_NO_COUNTERS, GraffConfig.KEY_TABS_NO_COUNTERS, false, GraffStrings.TABS_INFO, GraffUi::refreshTabs);
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 303, GraffStrings.FAV_CHATS_FLAG, GraffConfig.KEY_FAV_CHATS, true, null, null);
+        GraffToolsSection.button(GraffToolsSection.SECTION_LIST, 304, GraffStrings.FAV_CHATS, GraffFavoriteChats::show, () -> String.valueOf(GraffFavoriteChats.count(UserConfig.selectedAccount)), GraffStrings.FAV_CHATS_INFO);
     }
 
     /** Folder tabs: posts dialogFiltersUpdated so DialogsActivity rebuilds its tabs. */
