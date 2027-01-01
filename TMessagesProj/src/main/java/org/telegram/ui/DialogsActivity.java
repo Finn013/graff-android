@@ -6281,6 +6281,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (rightSlidingDialogContainer != null && rightSlidingDialogContainer.hasFragment() || animatorSearchVisible.getValue()) {
             dialogsHintCellVisible = false;
         }
+        if (ir.finni.graff.GraffUi.hideHints() && !getMessagesController().isFrozen()) dialogsHintCellVisible = false; // Graff: hide hints
 
         topPanelLayout.setViewVisible(dialogsHintCell, dialogsHintCellVisible);
 
@@ -12699,6 +12700,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             newVisibility = !onlySelfStories && getStoriesController().hasStories();
             onlySelfStories = getStoriesController().hasOnlySelfStories();
         }
+        if (ir.finni.graff.GraffUi.hideStories()) { newVisibility = false; onlySelfStories = false; } // Graff: hide stories
 
         hasOnlySlefStories = onlySelfStories;
 

@@ -22,6 +22,9 @@ public final class GraffUi {
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 303, GraffStrings.FAV_CHATS_FLAG, GraffConfig.KEY_FAV_CHATS, true, null, null);
         GraffToolsSection.button(GraffToolsSection.SECTION_LIST, 304, GraffStrings.FAV_CHATS, GraffFavoriteChats::show, () -> String.valueOf(GraffFavoriteChats.count(UserConfig.selectedAccount)), GraffStrings.FAV_CHATS_INFO);
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 305, GraffStrings.MARK_ALL_READ_FLAG, GraffConfig.KEY_MARK_ALL_READ, true, GraffStrings.MARK_ALL_READ_INFO, null);
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 306, GraffStrings.HIDE_STORIES, GraffConfig.KEY_HIDE_STORIES, false, null, null);
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 307, GraffStrings.HIDE_NEWS_TAB, GraffConfig.KEY_HIDE_NEWS_TAB, false, null, () -> post(NotificationCenter.callTabsVisibleToggled));
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 308, GraffStrings.HIDE_HINTS, GraffConfig.KEY_HIDE_HINTS, false, GraffStrings.HIDE_INFO, () -> post(NotificationCenter.newSuggestionsAvailable));
     }
 
     /** Folder tabs: posts dialogFiltersUpdated so DialogsActivity rebuilds its tabs. */
@@ -35,6 +38,23 @@ public final class GraffUi {
                 NotificationCenter.getInstance(a).postNotificationName(id);
             }
         }
+    }
+
+    // --- Item 52: hide stories, the News tab, hints ---
+
+    /** Hook in DialogsActivity.updateStoriesVisibility: no stories row in the chat list. */
+    public static boolean hideStories() {
+        return GraffConfig.getFlag(GraffConfig.KEY_HIDE_STORIES, false);
+    }
+
+    /** Hook in MessagesController.newsFeedAllowed: no News tab (Contacts stays in its place). */
+    public static boolean hideNewsTab() {
+        return GraffConfig.getFlag(GraffConfig.KEY_HIDE_NEWS_TAB, false);
+    }
+
+    /** Hook in DialogsActivity.updateDialogsHint: no suggestion banners above the chat list. */
+    public static boolean hideHints() {
+        return GraffConfig.getFlag(GraffConfig.KEY_HIDE_HINTS, false);
     }
 
     // --- Item 48: folder tabs ---

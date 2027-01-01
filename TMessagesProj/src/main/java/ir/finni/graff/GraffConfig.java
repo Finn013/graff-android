@@ -463,6 +463,9 @@ public final class GraffConfig {
     public static final String KEY_TABS_NO_COUNTERS = "tabs_no_counters";
     public static final String KEY_FAV_CHATS = "favorite_chats_enabled";
     public static final String KEY_MARK_ALL_READ = "mark_all_read_enabled";
+    public static final String KEY_HIDE_STORIES = "hide_stories_in_list";
+    public static final String KEY_HIDE_NEWS_TAB = "hide_news_tab";
+    public static final String KEY_HIDE_HINTS = "hide_chat_list_hints";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {
