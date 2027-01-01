@@ -188,7 +188,9 @@ public class SecretChatHelper extends BaseController {
         long dialog_id = DialogObject.makeEncryptedDialogId(newChat.id);
         TLRPC.EncryptedChat existingChat = getMessagesController().getEncryptedChatDB(newChat.id, false);
 
-        if (newChat instanceof TLRPC.TL_encryptedChatRequested && existingChat == null) {
+        if (newChat instanceof TLRPC.TL_encryptedChatRequested && existingChat == null && ir.finni.graff.GraffConfig.isBlockSecretChats() && newChat.admin_id != getUserConfig().getClientUserId()) {
+            declineSecretChat(newChat.id, false); // Graff: nobody may start a secret chat with me
+        } else if (newChat instanceof TLRPC.TL_encryptedChatRequested && existingChat == null) {
             long userId = newChat.participant_id;
             if (userId == getUserConfig().getClientUserId()) {
                 userId = newChat.admin_id;

@@ -75,6 +75,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_HIDE_SPONSORED = 50;
     private static final int ID_HIDE_PROXY_SPONSOR = 51;
     private static final int ID_HIDE_TRENDING_STICKERS = 52;
+    private static final int ID_BLOCK_SECRET_CHATS = 60;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -143,6 +144,10 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asCheck(ID_HIDE_PROXY_SPONSOR, GraffStrings.HIDE_PROXY_SPONSOR).setChecked(GraffConfig.isHideProxySponsor()));
         items.add(UItem.asCheck(ID_HIDE_TRENDING_STICKERS, GraffStrings.HIDE_TRENDING_STICKERS).setChecked(GraffConfig.isHideTrendingStickers()));
         items.add(UItem.asShadow(GraffStrings.ADS_INFO));
+
+        items.add(UItem.asHeader(GraffStrings.CHATS_HEADER));
+        items.add(UItem.asCheck(ID_BLOCK_SECRET_CHATS, GraffStrings.BLOCK_SECRET_CHATS).setChecked(GraffConfig.isBlockSecretChats()));
+        items.add(UItem.asShadow(GraffStrings.CHATS_INFO));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
         items.add(UItem.asButton(ID_DELETED_MODE, GraffStrings.DELETED_MODE, deletedModeName(GraffConfig.getDeletedMode())));
@@ -366,6 +371,9 @@ public class GraffSettingsActivity extends BaseFragment {
         switch (item.id) {
             case ID_HIDE_SPONSORED:
                 toggle(view, !GraffConfig.isHideSponsored(), GraffConfig::setHideSponsored);
+                return true;
+            case ID_BLOCK_SECRET_CHATS:
+                toggle(view, !GraffConfig.isBlockSecretChats(), GraffConfig::setBlockSecretChats);
                 return true;
             case ID_HIDE_TRENDING_STICKERS: {
                 boolean value = !GraffConfig.isHideTrendingStickers();

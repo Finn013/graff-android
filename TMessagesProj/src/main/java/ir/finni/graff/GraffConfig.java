@@ -248,4 +248,17 @@ public final class GraffConfig {
     public static void setHideTrendingStickers(boolean value) {
         putBoolean(KEY_HIDE_TRENDING_STICKERS, value);
     }
+
+    // --- Privacy and chats ---
+
+    private static final String KEY_BLOCK_SECRET_CHATS = "block_secret_chats";
+
+    /** Decline every incoming secret chat request. Off by default. */
+    public static boolean isBlockSecretChats() {
+        return getPreferences().getBoolean(KEY_BLOCK_SECRET_CHATS, false);
+    }
+
+    public static void setBlockSecretChats(boolean value) {
+        putBoolean(KEY_BLOCK_SECRET_CHATS, value);
+    }
 }
