@@ -25,6 +25,7 @@ public final class GraffMessageMenu {
             GraffExtract.addMenuOption(fragment, message, icons, items, options);
             GraffIds.addMenuOption(fragment, message, icons, items, options);
             GraffQuickReply.addMenuOption(fragment, message, icons, items, options);
+            GraffMessageDetails.addMenuOptions(fragment, message, icons, items, options);
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -51,6 +52,12 @@ public final class GraffMessageMenu {
                     return true;
                 case GraffQuickReply.OPTION_MERGE:
                     GraffQuickReply.merge(fragment, message);
+                    return true;
+                case GraffMessageDetails.OPTION_REPEAT:
+                    GraffMessageDetails.repeat(fragment, message, group);
+                    return true;
+                case GraffMessageDetails.OPTION_DETAILS:
+                    GraffMessageDetails.showDetails(fragment, message);
                     return true;
                 default:
                     return false;

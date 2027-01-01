@@ -52,6 +52,8 @@ public final class GraffToolsSection {
         button(SECTION_TOOLS, 206, GraffStrings.FIND_BY_ID, GraffIdFinder::ask, null, GraffStrings.FIND_BY_ID_INFO);
         toggle(SECTION_TOOLS, 207, GraffStrings.INPUT_UNDO_FLAG, GraffConfig.KEY_INPUT_UNDO, true, null);
         toggle(SECTION_TOOLS, 208, GraffStrings.QUICK_REPLY_FLAG, GraffConfig.KEY_QUICK_REPLY, true, GraffStrings.INPUT_TOOLS_INFO);
+        toggle(SECTION_TOOLS, 209, GraffStrings.REPEAT_FLAG, GraffConfig.KEY_REPEAT, true, null);
+        toggle(SECTION_TOOLS, 210, GraffStrings.DETAILS_FLAG, GraffConfig.KEY_DETAILS, true, GraffStrings.REPEAT_INFO);
     }
 
     private GraffToolsSection() {
