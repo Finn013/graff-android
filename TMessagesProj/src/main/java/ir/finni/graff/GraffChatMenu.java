@@ -17,6 +17,8 @@ public final class GraffChatMenu {
     public static final int RECENT_CHATS = 991;
     /** Item 31: local favorite messages. */
     public static final int FAVORITES = 992;
+    /** Item 32: private note to the chat. */
+    public static final int CHAT_NOTE = 993;
 
     private GraffChatMenu() {
     }
@@ -40,6 +42,9 @@ public final class GraffChatMenu {
         if (GraffConfig.getFlag(GraffConfig.KEY_FAVORITES, true) && fragment.getChatMode() == 0) {
             headerItem.lazilyAddSubItem(FAVORITES, R.drawable.msg_fave, GraffStrings.FAVORITES);
         }
+        if (GraffConfig.getFlag(GraffConfig.KEY_CHAT_NOTES, true) && fragment.getChatMode() == 0 && dialogId != 0) {
+            headerItem.lazilyAddSubItem(CHAT_NOTE, R.drawable.msg_edit, GraffStrings.CHAT_NOTE);
+        }
     }
 
     /** Hook in the header menu click handler; true if the id was a Graff item. */
@@ -53,6 +58,9 @@ public final class GraffChatMenu {
                 return true;
             case FAVORITES:
                 GraffFavorites.showList(fragment);
+                return true;
+            case CHAT_NOTE:
+                GraffChatNotes.edit(fragment, fragment.getDialogId());
                 return true;
         }
         return false;
