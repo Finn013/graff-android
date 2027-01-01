@@ -3192,6 +3192,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
             passcodeItem = menu.addItem(1, R.drawable.outline_header_lock_24);
             passcodeItem.setContentDescription(getString(R.string.AccDescrPasscodeLock));
+            ir.finni.graff.GraffGhostButton.attach(menu); // Graff: ghost toggle icon
 
             downloadsItem = menu.addItem(3, new ColorDrawable(Color.TRANSPARENT));
             downloadsItem.addView(downloadProgressIcon = new DownloadProgressIcon(currentAccount, context));
@@ -7008,6 +7009,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     public void onResume() {
         super.onResume();
         listViewTick();
+        ir.finni.graff.GraffGhostButton.updateAll(); // Graff: ghost toggle icon
         if (dialogStoriesCell != null) {
             dialogStoriesCell.onResume();
         }

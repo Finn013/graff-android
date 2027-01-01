@@ -144,7 +144,7 @@ public class GraffSettingsActivity extends BaseFragment {
         if (view instanceof TextCheckCell) {
             ((TextCheckCell) view).setChecked(value);
         }
-
+        GraffGhostButton.updateAll();
         listView.adapter.update(true);
     }
 
