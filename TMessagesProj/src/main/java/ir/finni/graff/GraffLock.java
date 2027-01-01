@@ -33,6 +33,16 @@ public final class GraffLock {
     private GraffLock() {
     }
 
+    /** elapsedRealtime of the last successful unlock (used by the chat auto-lock). */
+    public static volatile long lastSuccess;
+
+    private static Runnable wrap(Runnable onOk) {
+        return () -> {
+            lastSuccess = android.os.SystemClock.elapsedRealtime();
+            onOk.run();
+        };
+    }
+
     public static boolean hasPin() {
         return !GraffConfig.getString(KEY_HASH, "").isEmpty();
     }
@@ -66,10 +76,11 @@ public final class GraffLock {
     private static final int PIN_INPUT = InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD;
 
     /** Asks for the Graff PIN (or lets the user create it first) and runs {@code onOk} when it is right. */
-    public static void ask(BaseFragment fragment, String title, Runnable onOk) {
+    public static void ask(BaseFragment fragment, String title, Runnable onOkRaw) {
         if (fragment == null || fragment.getParentActivity() == null) {
             return;
         }
+        Runnable onOk = wrap(onOkRaw);
         if (!hasPin()) {
             create(fragment, onOk);
             return;

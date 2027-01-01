@@ -473,6 +473,7 @@ public final class GraffConfig {
 
     // --- Accounts, channels, other (items 57-71, see GraffSecurity / GraffToolsSection) ---
     public static final String KEY_HIDDEN_CHATS_MENU = "hidden_chats_menu";
+    public static final String KEY_CHAT_LOCK_MENU = "chat_lock_menu";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {

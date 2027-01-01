@@ -9175,6 +9175,7 @@ public class ChatActivity extends BaseFragment implements
             });
         }
 
+        ir.finni.graff.GraffChatLock.attach(this, fragmentView); // Graff: chat lock
         return fragmentView;
     }
 
@@ -31776,6 +31777,7 @@ public class ChatActivity extends BaseFragment implements
     public void onResume() {
         super.onResume();
         ir.finni.graff.GraffRecentChats.onOpen(currentAccount, dialog_id); // Graff: recent chats
+        ir.finni.graff.GraffChatLock.onResume(this, fragmentView); // Graff: chat lock
         checkShowBlur(false);
         activityResumeTime = System.currentTimeMillis();
         if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
@@ -32007,6 +32009,7 @@ public class ChatActivity extends BaseFragment implements
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
         org.telegram.messenger.FeedReports.pendingLink.left(); // a link cancelled here sends nothing later
         super.onPause();
+        ir.finni.graff.GraffChatLock.onPause(this); // Graff: chat lock
         scrolling = false;
         if (scrimPopupWindow != null) {
             scrimPopupWindow.setPauseNotifications(false);

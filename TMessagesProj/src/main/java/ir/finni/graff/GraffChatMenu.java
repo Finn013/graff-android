@@ -23,6 +23,8 @@ public final class GraffChatMenu {
     public static final int MASS_DELETE = 994;
     /** Item 42: member filters of a supergroup (995 is the selection button). */
     public static final int MEMBERS = 996;
+    /** Item 60: lock the chat with the Graff PIN. */
+    public static final int CHAT_LOCK = 997;
 
     private GraffChatMenu() {
     }
@@ -52,6 +54,9 @@ public final class GraffChatMenu {
         if (GraffMassDelete.canShow(fragment)) {
             headerItem.lazilyAddSubItem(MASS_DELETE, R.drawable.msg_delete, GraffStrings.MASS_DELETE);
         }
+        if (GraffConfig.getFlag(GraffConfig.KEY_CHAT_LOCK_MENU, true) && fragment.getChatMode() == 0 && dialogId != 0) {
+            headerItem.lazilyAddSubItem(CHAT_LOCK, R.drawable.msg_mini_lock2, GraffChatLock.menuTitle(fragment));
+        }
         if (GraffMembers.canShow(fragment)) {
             headerItem.lazilyAddSubItem(MEMBERS, R.drawable.msg_groups, GraffStrings.MEMBERS_FILTER);
         }
@@ -74,6 +79,9 @@ public final class GraffChatMenu {
                 return true;
             case MASS_DELETE:
                 GraffMassDelete.confirm(fragment);
+                return true;
+            case CHAT_LOCK:
+                GraffChatLock.toggle(fragment);
                 return true;
             case MEMBERS:
                 GraffMembers.show(fragment);
