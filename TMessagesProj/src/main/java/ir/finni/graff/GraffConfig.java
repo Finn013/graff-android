@@ -18,12 +18,14 @@ public final class GraffConfig {
     private static final String KEY_GHOST_HIDE_TYPING = "ghost_hide_typing";
     private static final String KEY_GHOST_HIDE_ONLINE = "ghost_hide_online";
     private static final String KEY_GHOST_HIDE_STORY_VIEWS = "ghost_hide_story_views";
+    private static final String KEY_GHOST_ICON_MAIN = "ghost_icon_main";
 
     private static volatile boolean loaded;
     private static volatile boolean ghostHideRead;
     private static volatile boolean ghostHideTyping;
     private static volatile boolean ghostHideOnline;
     private static volatile boolean ghostHideStoryViews;
+    private static volatile boolean ghostIconOnMain;
 
     private GraffConfig() {
     }
@@ -46,6 +48,7 @@ public final class GraffConfig {
             ghostHideTyping = prefs.getBoolean(KEY_GHOST_HIDE_TYPING, false);
             ghostHideOnline = prefs.getBoolean(KEY_GHOST_HIDE_ONLINE, false);
             ghostHideStoryViews = prefs.getBoolean(KEY_GHOST_HIDE_STORY_VIEWS, false);
+            ghostIconOnMain = prefs.getBoolean(KEY_GHOST_ICON_MAIN, false);
             loaded = true;
         }
     }
@@ -102,6 +105,18 @@ public final class GraffConfig {
         ensureLoaded();
         ghostHideStoryViews = value;
         putBoolean(KEY_GHOST_HIDE_STORY_VIEWS, value);
+    }
+
+    /** Show the ghost button in the chat list action bar (see GraffGhostButton). */
+    public static boolean isGhostIconOnMain() {
+        ensureLoaded();
+        return ghostIconOnMain;
+    }
+
+    public static void setGhostIconOnMain(boolean value) {
+        ensureLoaded();
+        ghostIconOnMain = value;
+        putBoolean(KEY_GHOST_ICON_MAIN, value);
     }
 
     /** True if at least one ghost flag is on (for the ghost icon on the main screen). */
