@@ -19,6 +19,8 @@ public final class GraffChatMenu {
     public static final int FAVORITES = 992;
     /** Item 32: private note to the chat. */
     public static final int CHAT_NOTE = 993;
+    /** Item 40: delete all my messages in the chat. */
+    public static final int MASS_DELETE = 994;
 
     private GraffChatMenu() {
     }
@@ -45,6 +47,9 @@ public final class GraffChatMenu {
         if (GraffConfig.getFlag(GraffConfig.KEY_CHAT_NOTES, true) && fragment.getChatMode() == 0 && dialogId != 0) {
             headerItem.lazilyAddSubItem(CHAT_NOTE, R.drawable.msg_edit, GraffStrings.CHAT_NOTE);
         }
+        if (GraffMassDelete.canShow(fragment)) {
+            headerItem.lazilyAddSubItem(MASS_DELETE, R.drawable.msg_delete, GraffStrings.MASS_DELETE);
+        }
     }
 
     /** Hook in the header menu click handler; true if the id was a Graff item. */
@@ -61,6 +66,9 @@ public final class GraffChatMenu {
                 return true;
             case CHAT_NOTE:
                 GraffChatNotes.edit(fragment, fragment.getDialogId());
+                return true;
+            case MASS_DELETE:
+                GraffMassDelete.confirm(fragment);
                 return true;
         }
         return false;

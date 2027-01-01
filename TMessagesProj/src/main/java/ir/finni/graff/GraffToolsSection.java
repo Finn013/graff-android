@@ -59,6 +59,7 @@ public final class GraffToolsSection {
         button(SECTION_TOOLS, 213, GraffStrings.TRANSLATE_OUT, f -> GraffTranslator.chooseLanguage(f, GraffConfig.KEY_TRANSLATE_OUT, "en", GraffStrings.TRANSLATE_OUT), () -> GraffTranslator.langName(GraffTranslator.outgoingLang()), GraffStrings.TRANSLATE_INFO);
         toggle(SECTION_TOOLS, 214, GraffStrings.REPLACER_FLAG, GraffConfig.KEY_REPLACER, false, null);
         button(SECTION_TOOLS, 215, GraffStrings.REPLACER_LIST, GraffTextReplacer::editList, () -> String.valueOf(GraffTextReplacer.count()), GraffStrings.REPLACER_INFO);
+        toggle(SECTION_TOOLS, 216, GraffStrings.MASS_DELETE_FLAG, GraffConfig.KEY_MASS_DELETE, true, GraffStrings.MASS_DELETE_INFO);
     }
 
     private GraffToolsSection() {
