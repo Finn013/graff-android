@@ -272,4 +272,17 @@ public final class GraffConfig {
     public static void setNoLinkPreviewByDefault(boolean value) {
         putBoolean(KEY_NO_LINK_PREVIEW, value);
     }
+
+    // --- Media ---
+
+    private static final String KEY_LOCAL_TRANSCRIPTION = "local_transcription";
+
+    /** Transcribe voice and round video messages on the device without Premium (see GraffTranscribe). On by default. */
+    public static boolean isLocalTranscription() {
+        return getPreferences().getBoolean(KEY_LOCAL_TRANSCRIPTION, true);
+    }
+
+    public static void setLocalTranscription(boolean value) {
+        putBoolean(KEY_LOCAL_TRANSCRIPTION, value);
+    }
 }

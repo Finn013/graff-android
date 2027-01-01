@@ -239,6 +239,8 @@ public class TranscribeButton {
             if (!premium && toOpen) {
                 if (canTranscribeTrial(parent.getMessageObject()) || useLocal(parent.getMessageObject()) || parent.getMessageObject() != null && parent.getMessageObject().messageOwner != null && !TextUtils.isEmpty(parent.getMessageObject().messageOwner.voiceTranscription)) {
                     transcribePressed(parent.getMessageObject(), toOpen, parent.getDelegate());
+                } else if (ir.finni.graff.GraffTranscribe.showNoModelsToast(parent.getMessageObject())) {
+                    // Graff: local transcription is on, but the server gave no speech models
                 } else {
                     if (parent.getDelegate() != null) {
                         if (MessagesController.getInstance(parent.currentAccount).transcribeAudioTrialWeeklyNumber > 0) {

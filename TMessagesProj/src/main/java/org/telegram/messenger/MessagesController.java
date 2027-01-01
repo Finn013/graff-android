@@ -22256,6 +22256,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     /** The speech_to_text app config: on-device speech recognition offered to this user. */
     public boolean speechToTextAllowed() {
+        if (ir.finni.graff.GraffTranscribe.isForced()) return true; // Graff: on-device speech features without Premium
         final String v = config.speechToText.get();
         if (v == null) return false;
         switch (v) {
