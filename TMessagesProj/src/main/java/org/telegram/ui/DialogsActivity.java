@@ -3750,6 +3750,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                             .addIf(hasUnread, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAllAsRead), () -> {
                                 markDialogsAsRead(dialogs);
                             })
+                            .addIf(ir.finni.graff.GraffMarkRead.isEnabled(), R.drawable.msg_markread, ir.finni.graff.GraffStrings.MARK_ALL_READ, () -> ir.finni.graff.GraffMarkRead.confirm(DialogsActivity.this, DialogsActivity.this::markDialogsAsRead)) // Graff: read all chats
                             .addIf(unreadOnlyFilter != null, unreadOnly ? R.drawable.msg_discussion : R.drawable.msg_markunread, LocaleController.getString(unreadOnly ? R.string.FilterShowAllChats : R.string.FilterShowUnread), () -> {
                                 getMessagesController().setFilterUnreadOnly(unreadOnlyFilter, !unreadOnly);
                             })
@@ -13704,6 +13705,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
 
         ir.finni.graff.GraffFavoriteChats.addMenuItem(this, io); // Graff: favorite chats
+        if (ir.finni.graff.GraffMarkRead.isEnabled()) io.add(R.drawable.msg_markread, ir.finni.graff.GraffStrings.MARK_ALL_READ, () -> ir.finni.graff.GraffMarkRead.confirm(this, this::markDialogsAsRead)); // Graff: read all chats
         if (proxyMenuSubItem != null) {
             ThemeBind.textColor(proxyMenuSubItem.subtextView, Theme.key_groupcreate_sectionText, getResourceProvider());
             proxyMenuSubItem.setOnClickListener(v -> {
