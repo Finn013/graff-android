@@ -348,6 +348,17 @@ public final class GraffConfig {
         putBoolean(KEY_VOICE_ENHANCE, value);
     }
 
+    private static final String KEY_VOICE_CHANGER = "voice_changer";
+
+    /** Voice changer for voice messages, GraffVoiceChanger.OFF/LOW/HIGH/CHIPMUNK/GIANT. Off by default. */
+    public static int getVoiceChanger() {
+        return getPreferences().getInt(KEY_VOICE_CHANGER, 0);
+    }
+
+    public static void setVoiceChanger(int value) {
+        getPreferences().edit().putInt(KEY_VOICE_CHANGER, value).apply();
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */

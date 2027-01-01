@@ -89,6 +89,8 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_CHAT_MEDIA_MENU = 90;
     private static final int ID_VOICE_ENHANCE = 100;
     private static final int ID_VOICE_RECORDER_SETTINGS = 101;
+    private static final int ID_VOICE_CHANGER = 102;
+    private static final String[] VOICE_CHANGER_NAMES = {GraffStrings.VOICE_CHANGER_OFF, GraffStrings.VOICE_CHANGER_LOW, GraffStrings.VOICE_CHANGER_HIGH, GraffStrings.VOICE_CHANGER_CHIPMUNK, GraffStrings.VOICE_CHANGER_GIANT};
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -174,7 +176,9 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asHeader(GraffStrings.VOICE_HEADER));
         items.add(UItem.asCheck(ID_VOICE_ENHANCE, GraffStrings.VOICE_ENHANCE).setChecked(GraffConfig.isVoiceEnhance()));
         items.add(UItem.asButton(ID_VOICE_RECORDER_SETTINGS, GraffStrings.VOICE_RECORDER_SETTINGS));
-        items.add(UItem.asShadow(GraffStrings.VOICE_INFO));
+        int voiceChanger = GraffConfig.getVoiceChanger();
+        items.add(UItem.asButton(ID_VOICE_CHANGER, GraffStrings.VOICE_CHANGER, voiceChanger >= 0 && voiceChanger < VOICE_CHANGER_NAMES.length ? VOICE_CHANGER_NAMES[voiceChanger] : VOICE_CHANGER_NAMES[0]));
+        items.add(UItem.asShadow(GraffStrings.VOICE_INFO + "\n\n" + GraffStrings.VOICE_CHANGER_INFO));
 
         items.add(UItem.asHeader(GraffStrings.FILES_HEADER));
         items.add(UItem.asButton(ID_DOWNLOAD_MANAGER, R.drawable.msg_download, GraffStrings.DOWNLOAD_MANAGER));
@@ -528,6 +532,18 @@ public class GraffSettingsActivity extends BaseFragment {
                 toggle(view, value, GraffConfig::setVoiceEnhance);
                 return true;
             }
+            case ID_VOICE_CHANGER:
+                if (getParentActivity() != null) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+                    builder.setTitle(GraffStrings.VOICE_CHANGER);
+                    builder.setItems(VOICE_CHANGER_NAMES, (dialog, which) -> {
+                        GraffConfig.setVoiceChanger(which);
+                        refreshList();
+                    });
+                    builder.setNegativeButton(GraffStrings.CANCEL, null);
+                    showDialog(builder.create());
+                }
+                return true;
             case ID_VOICE_RECORDER_SETTINGS:
                 presentFragment(new org.telegram.ui.AudioRecorderSettingsActivity());
                 return true;
