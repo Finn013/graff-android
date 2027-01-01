@@ -681,7 +681,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         accountNumbers.clear();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            if (UserConfig.getInstance(a).isClientActivated()) {
+            if (UserConfig.getInstance(a).isClientActivated() && !ir.finni.graff.GraffHiddenAccounts.hide(a, currentAccount)) { // Graff: hidden accounts
                 accountNumbers.add(a);
             }
         }
@@ -737,6 +737,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                         LaunchActivity.instance.switchToAccount(account, true);
                     }
                 });
+                if (currentAccount == account) btn.setOnLongClickListener(v -> { o.dismiss(); return ir.finni.graff.GraffHiddenAccounts.onLongTap(this); }); // Graff: hidden accounts
                 o.addView(btn, LayoutHelper.createLinear(230, 48));
             }
         }

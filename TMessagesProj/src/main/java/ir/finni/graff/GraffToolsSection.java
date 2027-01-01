@@ -20,7 +20,10 @@ public final class GraffToolsSection {
     public static final int SECTION_LIST = 2;
     public static final int SECTION_MENU = 3;
     public static final int SECTION_LOOK = 4;
-    private static final int SECTIONS = 5;
+    public static final int SECTION_ACCOUNTS = 5;
+    public static final int SECTION_CHANNELS = 6;
+    public static final int SECTION_OTHER = 7;
+    private static final int SECTIONS = 8;
 
     /** A row of a section: an on/off flag or a button. Ids are 200..299. */
     public static final class Entry {
@@ -81,6 +84,7 @@ public final class GraffToolsSection {
         toggle(SECTION_FORWARD, 243, GraffStrings.FWD_COMMENT_AFTER, GraffConfig.KEY_FWD_COMMENT_AFTER, false, GraffStrings.FWD_COMMENT_AFTER_INFO);
         toggle(SECTION_FORWARD, 244, GraffStrings.STORY_REPOST_NO_QUOTE, GraffConfig.KEY_STORY_REPOST_NO_QUOTE, false, GraffStrings.STORY_REPOST_INFO);
         GraffUi.register();
+        GraffSecurity.register();
     }
 
     private GraffToolsSection() {
@@ -113,6 +117,9 @@ public final class GraffToolsSection {
         fillSection(items, SECTION_LIST, GraffStrings.UI_LIST_HEADER);
         fillSection(items, SECTION_MENU, GraffStrings.UI_MENU_HEADER);
         fillSection(items, SECTION_LOOK, GraffStrings.UI_LOOK_HEADER);
+        fillSection(items, SECTION_ACCOUNTS, GraffStrings.ACCOUNTS_HEADER);
+        fillSection(items, SECTION_CHANNELS, GraffStrings.CHANNELS_HEADER);
+        fillSection(items, SECTION_OTHER, GraffStrings.OTHER_HEADER);
     }
 
     private static void fillSection(ArrayList<UItem> items, int section, String header) {

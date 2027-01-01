@@ -741,7 +741,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         accountNumbers.clear();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            if (UserConfig.getInstance(a).isClientActivated() && currentAccount != a) {
+            if (UserConfig.getInstance(a).isClientActivated() && currentAccount != a && !ir.finni.graff.GraffHiddenAccounts.hide(a, currentAccount)) { // Graff: hidden accounts
                 accountNumbers.add(a);
             }
         }
