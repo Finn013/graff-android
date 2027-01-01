@@ -1,0 +1,89 @@
+name: Graff compile check
+
+# Fast check that the Java code of TMessagesProj compiles.
+# No NDK / native code, no APK. The full build is build.yml (manual, ~2 h).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths:
+      - 'TMessagesProj/src/**'
+      - '.github/workflows/compile.yml'
+
+concurrency:
+  group: graff-compile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      # Only the Java submodules (media3 included build, jlatexmath). The jni/* submodules are native-only.
+      - name: Java submodules
+        run: git submodule update --init --depth 1 TMessagesProj_Modules/media TMessagesProj_Modules/jlatexmath
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK (no NDK)
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;36.0.0" "platforms;android-36" >/dev/null
+
+      - name: Graff config (API keys as in build.yml)
+        env:
+          TG_API_ID: ${{ secrets.TELEGRAM_API_ID || '36986506' }}
+          TG_API_HASH: ${{ secrets.TELEGRAM_API_HASH || '54360a1fe422894933a98ee014174093' }}
+        run: |
+          set -e
+          BV=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          sed -i "s/public static int APP_ID = [0-9]*;/public static int APP_ID = ${TG_API_ID};/; s/public static String APP_HASH = \"[0-9a-f]*\";/public static String APP_HASH = \"${TG_API_HASH}\";/" $BV
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g/' gradle.properties
+          # Init script (only for this workflow): never run CMake / externalNativeBuild.
+          mkdir -p $HOME/.gradle/init.d
+          cat > $HOME/.gradle/init.d/graff-no-native.gradle <<'EOF'
+          allprojects {
+              tasks.configureEach { t ->
+                  if (t.name =~ /(?i)(cmake|externalNativeBuild|nativeBuild|JsonModel)/) {
+                      t.enabled = false
+                  }
+              }
+          }
+          EOF
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile Java (:TMessagesProj:compileReleaseJavaWithJavac)
+        run: |
+          set -o pipefail
+          start=$(date +%s)
+          ./gradlew --no-daemon --console=plain --stacktrace \
+            :TMessagesProj:compileReleaseJavaWithJavac 2>&1 | tee compile.log
+          echo "Compile step: $(( $(date +%s) - start )) s"
+
+      - name: javac errors summary
+        if: failure()
+        run: |
+          {
+            echo '## javac errors'
+            echo '```'
+            grep -E -A3 '(\.java:[0-9]+: error:|^e: |FAILURE:|What went wrong)' compile.log | head -300 || true
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+          grep -E -A3 '\.java:[0-9]+: error:' compile.log | head -300 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compile-log
+          path: compile.log
+          retention-days: 7
