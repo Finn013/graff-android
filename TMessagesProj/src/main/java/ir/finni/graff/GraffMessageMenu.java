@@ -22,6 +22,7 @@ public final class GraffMessageMenu {
         }
         try {
             GraffFavorites.addMenuOption(fragment, message, icons, items, options);
+            GraffExtract.addMenuOption(fragment, message, icons, items, options);
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -36,6 +37,9 @@ public final class GraffMessageMenu {
             switch (option) {
                 case GraffFavorites.OPTION_FAVORITE:
                     GraffFavorites.onOption(fragment, message);
+                    return true;
+                case GraffExtract.OPTION_EXTRACT:
+                    GraffExtract.onOption(fragment, message);
                     return true;
                 default:
                     return false;

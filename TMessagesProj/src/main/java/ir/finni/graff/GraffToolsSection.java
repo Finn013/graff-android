@@ -47,6 +47,7 @@ public final class GraffToolsSection {
         toggle(SECTION_TOOLS, 201, GraffStrings.FAVORITES_FLAG, GraffConfig.KEY_FAVORITES, true, GraffStrings.FAVORITES_INFO);
         button(SECTION_TOOLS, 202, GraffStrings.FAVORITES, GraffFavorites::showList, () -> String.valueOf(GraffFavorites.count(org.telegram.messenger.UserConfig.selectedAccount)), null);
         toggle(SECTION_TOOLS, 203, GraffStrings.CHAT_NOTES_FLAG, GraffConfig.KEY_CHAT_NOTES, true, GraffStrings.CHAT_NOTES_INFO);
+        toggle(SECTION_TOOLS, 204, GraffStrings.EXTRACT_FLAG, GraffConfig.KEY_EXTRACT, true, GraffStrings.EXTRACT_INFO);
     }
 
     private GraffToolsSection() {
