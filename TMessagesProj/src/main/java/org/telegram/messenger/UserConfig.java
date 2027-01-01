@@ -24,8 +24,10 @@ import java.util.Arrays;
 public class UserConfig extends BaseController {
 
     public static int selectedAccount;
-    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 3;
-    public final static int MAX_ACCOUNT_COUNT = 4;
+    // Graff: more accounts (item 57, idea from Nagram GPL-3: 8/10/128). Every per-account array is sized
+    // by MAX_ACCOUNT_COUNT; DEFAULT == MAX, so there is no Premium gate. Native side: jni/tgnet/Defines.h.
+    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 32;
+    public final static int MAX_ACCOUNT_COUNT = 32;
 
     private final Object sync = new Object();
     private volatile boolean configLoaded;
