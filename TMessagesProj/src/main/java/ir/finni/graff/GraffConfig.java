@@ -469,6 +469,7 @@ public final class GraffConfig {
     public static final String KEY_MONET = "material_you";
     public static final String KEY_DIM_LEVEL = "dim_overlay_level";
     public static final String KEY_DIM_TINT = "dim_overlay_tint";
+    public static final String KEY_PREVIEW_MORE = "chat_preview_more_messages";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {

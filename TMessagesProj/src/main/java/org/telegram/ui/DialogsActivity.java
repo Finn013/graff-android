@@ -8857,6 +8857,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             }
             prepareBlurBitmap();
             parentLayout.setHighlightActionButtons(true);
+            ir.finni.graff.GraffUi.markPreview(args); // Graff: chat preview
             final ChatActivity chatActivity1 = new ChatActivity(args);
             if (AndroidUtilities.displaySize.x > AndroidUtilities.displaySize.y) {
                 presentFragmentAsPreview(previewActivity[0] = chatActivity1);

@@ -3143,6 +3143,7 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 initialMessagesSize = (isThreadChat() && !isTopic) ? 20 : 15;
             }
+            initialMessagesSize = ir.finni.graff.GraffUi.previewMessages(arguments, initialMessagesSize); // Graff: chat preview
             if (!waitingForGetDifference) {
                 firstLoadMessages();
             }

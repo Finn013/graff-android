@@ -25,6 +25,7 @@ public final class GraffUi {
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 306, GraffStrings.HIDE_STORIES, GraffConfig.KEY_HIDE_STORIES, false, null, null);
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 307, GraffStrings.HIDE_NEWS_TAB, GraffConfig.KEY_HIDE_NEWS_TAB, false, null, () -> post(NotificationCenter.callTabsVisibleToggled));
         GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 308, GraffStrings.HIDE_HINTS, GraffConfig.KEY_HIDE_HINTS, false, GraffStrings.HIDE_INFO, () -> post(NotificationCenter.newSuggestionsAvailable));
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 309, GraffStrings.PREVIEW_MORE, GraffConfig.KEY_PREVIEW_MORE, true, GraffStrings.PREVIEW_INFO, null);
         if (GraffMonet.isSupported()) {
             GraffToolsSection.toggle(GraffToolsSection.SECTION_LOOK, 380, GraffStrings.MONET, GraffConfig.KEY_MONET, false, GraffStrings.MONET_INFO, GraffMonet::onChanged);
         } else {
@@ -63,6 +64,25 @@ public final class GraffUi {
     /** Hook in DialogsActivity.updateDialogsHint: no suggestion banners above the chat list. */
     public static boolean hideHints() {
         return GraffConfig.getFlag(GraffConfig.KEY_HIDE_HINTS, false);
+    }
+
+    // --- Item 56: chat preview ---
+
+    private static final String PREVIEW_ARG = "graff_chat_preview";
+
+    /** Hook in DialogsActivity before the chat preview is created: marks its arguments. */
+    public static void markPreview(android.os.Bundle args) {
+        if (args != null) {
+            args.putBoolean(PREVIEW_ARG, true);
+        }
+    }
+
+    /** Hook in ChatActivity.onFragmentCreate: more messages are loaded at once in the preview. */
+    public static int previewMessages(android.os.Bundle args, int count) {
+        if (args == null || !args.getBoolean(PREVIEW_ARG, false) || !GraffConfig.getFlag(GraffConfig.KEY_PREVIEW_MORE, true)) {
+            return count;
+        }
+        return Math.max(count, 50);
     }
 
     // --- Item 48: folder tabs ---
