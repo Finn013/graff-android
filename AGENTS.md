@@ -25,7 +25,11 @@
 ## Где хуки (13.5.0)
 - Призрак: `ConnectionsManager.sendRequestInternal` (фильтр по типу запроса: setTyping, readHistory, stories.readStories/incrementStoryViews, account.updateStatus).
 - Локальная расшифровка: `MessagesController.speechToTextAllowed()`; `TranscribeButton.useLocal`, `DictationAsr`, `DictationModels`; кнопка — `ChatMessageCell.updateWaveform`.
-- Реклама: `MessagesController.getSponsoredMessages`, `VideoAds`; спонсор прокси: `checkPromoInfo` (help.getPromoData).
+- Реклама: `MessagesController.getSponsoredMessages`, `VideoAds.load`, `DialogsSearchAdapter` (contacts.getSponsoredPeers); спонсор прокси: `checkPromoInfoInternal` (help.getPromoData → ветка noDialog, подсказки сохраняются).
+- «В тренде» стикеров: `MediaDataController.loadFeaturedStickers` / `getFeaturedStickerSets` / `getUnreadStickerSets`.
+- Секретные чаты: `SecretChatHelper.processUpdateEncryption` (encryptedChatRequested → declineSecretChat). Превью ссылок: `ChatActivityEnterView.messageWebPageSearch`.
+- Локальная расшифровка: `ir.finni.graff.GraffTranscribe` + хуки в `speechToTextAllowed`, `ChatMessageCell.updateWaveform`, `TranscribeButton` (тост без моделей).
+- Ускорение загрузки: `FileLoadOperation.updateParams`.
 - Удалённые/изменённые: `MessagesController.processUpdateArray` (updateDeleteMessages, updateDeleteChannelMessages, updateEditMessage). Образец — AyuGram4A com.radolyn.ayugram.
 - Иконки graff_fg/graff_bg лежат в модуле TMessagesProj_AppStandalone → из TMessagesProj брать через getIdentifier.
 
