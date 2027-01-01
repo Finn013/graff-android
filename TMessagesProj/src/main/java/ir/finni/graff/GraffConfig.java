@@ -457,6 +457,11 @@ public final class GraffConfig {
     public static final String KEY_FWD_COMMENT_AFTER = "forward_comment_after";
     public static final String KEY_STORY_REPOST_NO_QUOTE = "story_repost_no_quote";
 
+    // --- Chat list and interface (items 48-56, see GraffUi / GraffToolsSection) ---
+    public static final String KEY_TABS_HIDE_ALL = "tabs_hide_all_chats";
+    public static final String KEY_TABS_BOTTOM = "tabs_bottom";
+    public static final String KEY_TABS_NO_COUNTERS = "tabs_no_counters";
+
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {
         return getFlag(KEY_RECENT_CHATS, true);

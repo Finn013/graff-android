@@ -17,6 +17,10 @@ public final class GraffToolsSection {
 
     public static final int SECTION_TOOLS = 0;
     public static final int SECTION_FORWARD = 1;
+    public static final int SECTION_LIST = 2;
+    public static final int SECTION_MENU = 3;
+    public static final int SECTION_LOOK = 4;
+    private static final int SECTIONS = 5;
 
     /** A row of a section: an on/off flag or a button. Ids are 200..299. */
     public static final class Entry {
@@ -27,6 +31,7 @@ public final class GraffToolsSection {
         final boolean def;
         final Utilities.Callback<BaseFragment> onClick;
         final Utilities.Callback0Return<String> value;
+        Runnable after;
 
         Entry(int section, int id, String title, String key, boolean def, Utilities.Callback<BaseFragment> onClick, Utilities.Callback0Return<String> value) {
             this.section = section;
@@ -40,7 +45,13 @@ public final class GraffToolsSection {
     }
 
     private static final ArrayList<Entry> ENTRIES = new ArrayList<>();
-    private static final ArrayList<String>[] INFO = new ArrayList[]{new ArrayList<String>(), new ArrayList<String>()};
+    private static final ArrayList<String>[] INFO = new ArrayList[SECTIONS];
+
+    static {
+        for (int i = 0; i < SECTIONS; i++) {
+            INFO[i] = new ArrayList<String>();
+        }
+    }
 
     static {
         toggle(SECTION_TOOLS, 200, GraffStrings.RECENT_CHATS_PANEL, GraffConfig.KEY_RECENT_CHATS, true, GraffStrings.RECENT_CHATS_INFO);
@@ -69,19 +80,27 @@ public final class GraffToolsSection {
         toggle(SECTION_FORWARD, 242, GraffStrings.FWD_MULTI_TAP, GraffConfig.KEY_FWD_MULTI_TAP, true, GraffStrings.FWD_MULTI_INFO);
         toggle(SECTION_FORWARD, 243, GraffStrings.FWD_COMMENT_AFTER, GraffConfig.KEY_FWD_COMMENT_AFTER, false, GraffStrings.FWD_COMMENT_AFTER_INFO);
         toggle(SECTION_FORWARD, 244, GraffStrings.STORY_REPOST_NO_QUOTE, GraffConfig.KEY_STORY_REPOST_NO_QUOTE, false, GraffStrings.STORY_REPOST_INFO);
+        GraffUi.register();
     }
 
     private GraffToolsSection() {
     }
 
     private static void toggle(int section, int id, String title, String key, boolean def, String info) {
-        ENTRIES.add(new Entry(section, id, title, key, def, null, null));
+        toggle(section, id, title, key, def, info, null);
+    }
+
+    /** A toggle that runs {@code after} once its value changed (to refresh the screens it affects). */
+    static void toggle(int section, int id, String title, String key, boolean def, String info, Runnable after) {
+        Entry e = new Entry(section, id, title, key, def, null, null);
+        e.after = after;
+        ENTRIES.add(e);
         if (info != null) {
             INFO[section].add(info);
         }
     }
 
-    private static void button(int section, int id, String title, Utilities.Callback<BaseFragment> onClick, Utilities.Callback0Return<String> value, String info) {
+    static void button(int section, int id, String title, Utilities.Callback<BaseFragment> onClick, Utilities.Callback0Return<String> value, String info) {
         ENTRIES.add(new Entry(section, id, title, null, false, onClick, value));
         if (info != null) {
             INFO[section].add(info);
@@ -91,6 +110,9 @@ public final class GraffToolsSection {
     public static void fill(BaseFragment fragment, ArrayList<UItem> items) {
         fillSection(items, SECTION_TOOLS, GraffStrings.TOOLS_HEADER);
         fillSection(items, SECTION_FORWARD, GraffStrings.FORWARD_HEADER);
+        fillSection(items, SECTION_LIST, GraffStrings.UI_LIST_HEADER);
+        fillSection(items, SECTION_MENU, GraffStrings.UI_MENU_HEADER);
+        fillSection(items, SECTION_LOOK, GraffStrings.UI_LOOK_HEADER);
     }
 
     private static void fillSection(ArrayList<UItem> items, int section, String header) {
@@ -127,6 +149,9 @@ public final class GraffToolsSection {
                 GraffConfig.setFlag(e.key, value);
                 if (view instanceof TextCheckCell) {
                     ((TextCheckCell) view).setChecked(value);
+                }
+                if (e.after != null) {
+                    e.after.run();
                 }
             } else if (e.onClick != null) {
                 e.onClick.run(fragment);

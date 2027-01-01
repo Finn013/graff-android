@@ -2060,7 +2060,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             final float filterTabsVisibility = getFilterTabsVisibilityFactor(false);
             final float topPanelsVisibility = topPanelLayout != null ? topPanelLayout.getMetadata().getTotalVisibility() : 0f;
 
-            final float filterTabsHeight = dp(36 + 14) + (filterTabsView != null ? filterTabsView.getUnreadOnlyBannerHeight() : 0);
+            final float filterTabsHeight = ir.finni.graff.GraffUi.tabsBottom() ? 0 : dp(36 + 14) + (filterTabsView != null ? filterTabsView.getUnreadOnlyBannerHeight() : 0); // Graff: tabs at the bottom
             t += (int) (filterTabsHeight * filterTabsVisibility);
             additionalPadding += (int) (filterTabsHeight * filterTabsVisibility);
 
@@ -3600,13 +3600,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         return 0;
                     }
                     if (tabId == filterTabsView.getDefaultTabId()) {
-                        return getMessagesStorage().getMainUnreadCount();
+                        return ir.finni.graff.GraffUi.tabCounter(getMessagesStorage().getMainUnreadCount()); // Graff: no tab counters
                     }
                     ArrayList<MessagesController.DialogFilter> dialogFilters = getMessagesController().getDialogFilters();
                     if (tabId < 0 || tabId >= dialogFilters.size()) {
                         return 0;
                     }
-                    return getMessagesController().getDialogFilters().get(tabId).unreadCount;
+                    return ir.finni.graff.GraffUi.tabCounter(getMessagesController().getDialogFilters().get(tabId).unreadCount); // Graff: no tab counters
                 }
 
                 @Override
@@ -6541,9 +6541,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         float fadeViewT = totalOffset;
 
         if (filterTabsView != null) {
-            filterTabsView.setTranslationY(totalOffset - searchOffset);
+            filterTabsView.setTranslationY(ir.finni.graff.GraffUi.tabsBottom() ? ir.finni.graff.GraffUi.bottomTabsY(filterTabsView, navigationBarHeight + additionNavigationBarHeight) : totalOffset - searchOffset); // Graff: tabs at the bottom
             filtersTabVisibility = filterTabsView.getAlpha();
-            filtersTabHeight = (dp(36 + 7) + filterTabsView.getUnreadOnlyBannerHeight()) * filtersTabVisibility;
+            filtersTabHeight = ir.finni.graff.GraffUi.tabsBottom() ? 0 : (dp(36 + 7) + filterTabsView.getUnreadOnlyBannerHeight()) * filtersTabVisibility; // Graff: tabs at the bottom
             totalOffset += filtersTabHeight;
         }
 
@@ -6822,6 +6822,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
                 filterTabsView.removeTabs();
                 for (int a = 0, N = filters.size(); a < N; a++) {
+                    if (filters.get(a).isDefault() && ir.finni.graff.GraffUi.hideAllChatsTab()) continue; // Graff: hide "All chats"
                     if (filters.get(a).isDefault()) {
                         filterTabsView.addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked);
                     } else {
@@ -6855,6 +6856,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 if (updateCurrentTab) {
                     switchToCurrentSelectedMode(false);
                 }
+                if (ir.finni.graff.GraffUi.hideAllChatsTab() && !filterTabsView.hasTab(filterTabsView.getCurrentTabId())) filterTabsView.selectFirstTab(); // Graff: hide "All chats"
                 if (filterTabsView.isLocked(filterTabsView.getCurrentTabId())) {
                     filterTabsView.selectFirstTab();
                 }
@@ -14152,7 +14154,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         } else if (communityId != 0) {
             return navigationBarHeight + dp(12 + 48 + 12);
         } else {
-            return navigationBarHeight + additionNavigationBarHeight;
+            return navigationBarHeight + additionNavigationBarHeight + ir.finni.graff.GraffUi.bottomTabsPadding(filterTabsView); // Graff: tabs at the bottom
         }
     }
 

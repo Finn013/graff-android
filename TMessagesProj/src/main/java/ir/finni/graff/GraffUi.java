@@ -1,0 +1,74 @@
+package ir.finni.graff;
+
+import android.view.View;
+
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.UserConfig;
+
+/**
+ * Chat list and interface options (items 48-56). Settings rows are registered in GraffToolsSection
+ * (ids 300-399); the hooks in upstream classes call the static checks below.
+ */
+public final class GraffUi {
+
+    private GraffUi() {
+    }
+
+    static void register() {
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 300, GraffStrings.TABS_HIDE_ALL, GraffConfig.KEY_TABS_HIDE_ALL, false, null, GraffUi::refreshTabs);
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 301, GraffStrings.TABS_BOTTOM, GraffConfig.KEY_TABS_BOTTOM, false, null, GraffUi::refreshTabs);
+        GraffToolsSection.toggle(GraffToolsSection.SECTION_LIST, 302, GraffStrings.TABS_NO_COUNTERS, GraffConfig.KEY_TABS_NO_COUNTERS, false, GraffStrings.TABS_INFO, GraffUi::refreshTabs);
+    }
+
+    /** Folder tabs: posts dialogFiltersUpdated so DialogsActivity rebuilds its tabs. */
+    public static void refreshTabs() {
+        post(NotificationCenter.dialogFiltersUpdated);
+    }
+
+    static void post(int id) {
+        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+            if (UserConfig.getInstance(a).isClientActivated()) {
+                NotificationCenter.getInstance(a).postNotificationName(id);
+            }
+        }
+    }
+
+    // --- Item 48: folder tabs ---
+
+    /** Hide the "All chats" tab (only while there are other folders). */
+    public static boolean hideAllChatsTab() {
+        return GraffConfig.getFlag(GraffConfig.KEY_TABS_HIDE_ALL, false);
+    }
+
+    /** Folder tabs at the bottom of the chat list. */
+    public static boolean tabsBottom() {
+        return GraffConfig.getFlag(GraffConfig.KEY_TABS_BOTTOM, false);
+    }
+
+    /** No unread counters on the folder tabs. */
+    public static boolean noTabCounters() {
+        return GraffConfig.getFlag(GraffConfig.KEY_TABS_NO_COUNTERS, false);
+    }
+
+    /** Hook in DialogsActivity getTabCounter. */
+    public static int tabCounter(int count) {
+        return noTabCounters() ? 0 : count;
+    }
+
+    /** Translation of the tabs view when the tabs are at the bottom: right above the bottom inset. */
+    public static float bottomTabsY(View tabs, int bottomInset) {
+        if (!(tabs.getParent() instanceof View)) {
+            return 0;
+        }
+        View parent = (View) tabs.getParent();
+        return parent.getMeasuredHeight() - tabs.getTop() - tabs.getMeasuredHeight() - bottomInset;
+    }
+
+    /** Extra bottom padding of the chat list when the tabs are at the bottom. */
+    public static int bottomTabsPadding(View tabs) {
+        if (!tabsBottom() || tabs == null || tabs.getVisibility() != View.VISIBLE) {
+            return 0;
+        }
+        return (int) (org.telegram.messenger.AndroidUtilities.dp(36 + 14) * tabs.getAlpha());
+    }
+}
