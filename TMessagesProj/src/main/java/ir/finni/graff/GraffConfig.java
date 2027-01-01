@@ -139,4 +139,78 @@ public final class GraffConfig {
                 .putBoolean(KEY_GHOST_HIDE_STORY_VIEWS, value)
                 .apply();
     }
+    // --- Deleted / edited messages, filters (see ir.finni.graff.messages) ---
+
+    private static final String KEY_DELETED_MODE = "deleted_mode";
+    private static final String KEY_DELETED_LABEL = "deleted_label";
+    private static final String KEY_DELETED_COLOR = "deleted_color";
+    private static final String KEY_EDIT_HISTORY = "edit_history";
+    private static final String KEY_EDITED_COLOR = "edited_color";
+    private static final String KEY_FILTERS_ENABLED = "filters_enabled";
+    private static final String KEY_FILTERS_LIST = "filters_list";
+
+    /** Default text of the deleted-message mark: "\u0443\u0434\u0430\u043b\u0435\u043d\u043e". */
+    public static final String DEFAULT_DELETED_LABEL = "\u0443\u0434\u0430\u043b\u0435\u043d\u043e";
+
+    /** 0 off, 1 all chats (default), 2 private chats and bots, 3 groups and channels (GraffDeletedMessages.MODE_*). */
+    public static int getDeletedMode() {
+        return getPreferences().getInt(KEY_DELETED_MODE, 1);
+    }
+
+    public static void setDeletedMode(int value) {
+        getPreferences().edit().putInt(KEY_DELETED_MODE, value).apply();
+    }
+
+    public static String getDeletedLabel() {
+        return getPreferences().getString(KEY_DELETED_LABEL, DEFAULT_DELETED_LABEL);
+    }
+
+    public static void setDeletedLabel(String value) {
+        getPreferences().edit().putString(KEY_DELETED_LABEL, value).apply();
+    }
+
+    /** ARGB colour of the deleted mark, 0 = same colour as the time. */
+    public static int getDeletedColor() {
+        return getPreferences().getInt(KEY_DELETED_COLOR, 0);
+    }
+
+    public static void setDeletedColor(int value) {
+        getPreferences().edit().putInt(KEY_DELETED_COLOR, value).apply();
+    }
+
+    /** Save old versions of edited messages (on by default). */
+    public static boolean isEditHistoryEnabled() {
+        return getPreferences().getBoolean(KEY_EDIT_HISTORY, true);
+    }
+
+    public static void setEditHistoryEnabled(boolean value) {
+        putBoolean(KEY_EDIT_HISTORY, value);
+    }
+
+    /** ARGB colour of the "edited" mark, 0 = same colour as the time. */
+    public static int getEditedColor() {
+        return getPreferences().getInt(KEY_EDITED_COLOR, 0);
+    }
+
+    public static void setEditedColor(int value) {
+        getPreferences().edit().putInt(KEY_EDITED_COLOR, value).apply();
+    }
+
+    /** Hide messages that match the filter list (off by default). */
+    public static boolean isFiltersEnabled() {
+        return getPreferences().getBoolean(KEY_FILTERS_ENABLED, false);
+    }
+
+    public static void setFiltersEnabled(boolean value) {
+        putBoolean(KEY_FILTERS_ENABLED, value);
+    }
+
+    /** Filter list: one word/phrase per line, /pattern/ for a regular expression. */
+    public static String getFiltersList() {
+        return getPreferences().getString(KEY_FILTERS_LIST, "");
+    }
+
+    public static void setFiltersList(String value) {
+        getPreferences().edit().putString(KEY_FILTERS_LIST, value).apply();
+    }
 }

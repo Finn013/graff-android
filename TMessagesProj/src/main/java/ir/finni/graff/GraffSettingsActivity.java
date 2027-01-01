@@ -4,6 +4,7 @@ import static org.telegram.messenger.AndroidUtilities.dp;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -14,10 +15,12 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
+import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -29,6 +32,9 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -41,6 +47,9 @@ import org.telegram.ui.LanguageSelectActivity;
 
 import java.util.ArrayList;
 
+import ir.finni.graff.messages.GraffDeletedMessages;
+import ir.finni.graff.messages.GraffMessagesDb;
+
 /** "Graff settings": the mod menu. Opened from the Graff row in Settings. */
 public class GraffSettingsActivity extends BaseFragment {
 
@@ -50,6 +59,18 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_GHOST_ONLINE = 12;
     private static final int ID_GHOST_STORY_VIEWS = 13;
     private static final int ID_GHOST_ICON = 14;
+    private static final int ID_DELETED_MODE = 20;
+    private static final int ID_DELETED_LABEL = 21;
+    private static final int ID_DELETED_COLOR = 22;
+    private static final int ID_DELETED_CLEAR = 23;
+    private static final int ID_EDIT_HISTORY = 30;
+    private static final int ID_EDITED_COLOR = 31;
+    private static final int ID_EDITS_CLEAR = 32;
+    private static final int ID_FILTERS_ENABLED = 40;
+    private static final int ID_FILTERS_LIST = 41;
+
+    private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
+    private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
 
     private UniversalRecyclerView listView;
     private HeaderView headerView;
@@ -109,11 +130,172 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asCheck(ID_GHOST_STORY_VIEWS, GraffStrings.GHOST_HIDE_STORY_VIEWS).setChecked(GraffConfig.isGhostHideStoryViews()));
         items.add(UItem.asCheck(ID_GHOST_ICON, GraffStrings.GHOST_ICON_MAIN).setChecked(GraffConfig.isGhostIconOnMain()));
         items.add(UItem.asShadow(GraffStrings.GHOST_INFO));
+
+        items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
+        items.add(UItem.asButton(ID_DELETED_MODE, GraffStrings.DELETED_MODE, deletedModeName(GraffConfig.getDeletedMode())));
+        items.add(UItem.asButton(ID_DELETED_LABEL, GraffStrings.DELETED_LABEL, GraffConfig.getDeletedLabel()));
+        items.add(UItem.asButton(ID_DELETED_COLOR, GraffStrings.DELETED_COLOR, colorName(GraffConfig.getDeletedColor())));
+        items.add(UItem.asButton(ID_DELETED_CLEAR, GraffStrings.DELETED_CLEAR).red());
+        items.add(UItem.asShadow(GraffStrings.DELETED_INFO));
+    }
+
+    private static String deletedModeName(int mode) {
+        switch (mode) {
+            case GraffDeletedMessages.MODE_ALL:
+                return GraffStrings.DELETED_MODE_ALL;
+            case GraffDeletedMessages.MODE_PRIVATE:
+                return GraffStrings.DELETED_MODE_PRIVATE;
+            case GraffDeletedMessages.MODE_GROUPS:
+                return GraffStrings.DELETED_MODE_GROUPS;
+            default:
+                return GraffStrings.DELETED_MODE_OFF;
+        }
+    }
+
+    private static String colorName(int color) {
+        for (int i = 0; i < COLOR_VALUES.length; i++) {
+            if (COLOR_VALUES[i] == color) {
+                return COLOR_NAMES[i];
+            }
+        }
+        return String.format("#%06X", color & 0xFFFFFF);
+    }
+
+    private void refreshList() {
+        if (listView != null && listView.adapter != null) {
+            listView.adapter.update(true);
+        }
+    }
+
+    private void showDeletedModeDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        CharSequence[] names = {GraffStrings.DELETED_MODE_OFF, GraffStrings.DELETED_MODE_ALL, GraffStrings.DELETED_MODE_PRIVATE, GraffStrings.DELETED_MODE_GROUPS};
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+        builder.setTitle(GraffStrings.DELETED_MODE);
+        builder.setItems(names, (dialog, which) -> {
+            GraffConfig.setDeletedMode(which);
+            refreshList();
+        });
+        builder.setNegativeButton(GraffStrings.CANCEL, null);
+        showDialog(builder.create());
+    }
+
+    private interface ColorCallback {
+        void onColor(int color);
+    }
+
+    private void showColorDialog(String title, ColorCallback callback) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        CharSequence[] names = new CharSequence[COLOR_NAMES.length];
+        for (int i = 0; i < COLOR_NAMES.length; i++) {
+            if (COLOR_VALUES[i] == 0) {
+                names[i] = COLOR_NAMES[i];
+            } else {
+                android.text.SpannableStringBuilder builder = new android.text.SpannableStringBuilder("\u25cf  " + COLOR_NAMES[i]);
+                builder.setSpan(new android.text.style.ForegroundColorSpan(COLOR_VALUES[i]), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                names[i] = builder;
+            }
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+        builder.setTitle(title);
+        builder.setItems(names, (dialog, which) -> {
+            callback.onColor(COLOR_VALUES[which]);
+            refreshList();
+        });
+        builder.setNegativeButton(GraffStrings.CANCEL, null);
+        showDialog(builder.create());
+    }
+
+    private interface TextCallback {
+        void onText(String text);
+    }
+
+    private void showTextDialog(String title, String value, String hint, boolean multiLine, TextCallback callback) {
+        Activity activity = getParentActivity();
+        if (activity == null) {
+            return;
+        }
+        EditText editText = new EditText(activity);
+        editText.setText(value);
+        editText.setHint(hint);
+        editText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+        editText.setTextColor(Theme.getColor(Theme.key_dialogTextBlack, getResourceProvider()));
+        editText.setHintTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText, getResourceProvider()));
+        if (multiLine) {
+            editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+            editText.setMinLines(3);
+            editText.setMaxLines(10);
+            editText.setGravity(Gravity.TOP | Gravity.LEFT);
+        } else {
+            editText.setSingleLine(true);
+        }
+        if (value != null) {
+            editText.setSelection(value.length());
+        }
+        FrameLayout container = new FrameLayout(activity);
+        container.addView(editText, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP, 22, 4, 22, 0));
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity, getResourceProvider());
+        builder.setTitle(title);
+        builder.setView(container);
+        builder.setPositiveButton(GraffStrings.SAVE, (dialog, which) -> {
+            callback.onText(editText.getText().toString());
+            refreshList();
+        });
+        builder.setNegativeButton(GraffStrings.CANCEL, null);
+        showDialog(builder.create());
+    }
+
+    private void showConfirmDialog(String title, String message, Runnable onConfirm) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+        builder.setTitle(title);
+        builder.setMessage(message);
+        builder.setPositiveButton(GraffStrings.CLEAR, (dialog, which) -> onConfirm.run());
+        builder.setNegativeButton(GraffStrings.CANCEL, null);
+        AlertDialog alertDialog = builder.create();
+        showDialog(alertDialog);
+        View button = alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+        if (button instanceof TextView) {
+            ((TextView) button).setTextColor(Theme.getColor(Theme.key_text_RedBold, getResourceProvider()));
+        }
+    }
+
+    /** Returns true if the click was one of the message settings. */
+    private boolean onMessagesClick(UItem item, View view) {
+        switch (item.id) {
+            case ID_DELETED_MODE:
+                showDeletedModeDialog();
+                return true;
+            case ID_DELETED_LABEL:
+                showTextDialog(GraffStrings.DELETED_LABEL, GraffConfig.getDeletedLabel(), GraffStrings.DELETED_LABEL_HINT, false, text -> GraffConfig.setDeletedLabel(text.trim()));
+                return true;
+            case ID_DELETED_COLOR:
+                showColorDialog(GraffStrings.DELETED_COLOR, GraffConfig::setDeletedColor);
+                return true;
+            case ID_DELETED_CLEAR:
+                showConfirmDialog(GraffStrings.DELETED_CLEAR, GraffStrings.DELETED_CLEAR_CONFIRM, () -> {
+                    Utilities.globalQueue.postRunnable(() -> {
+                        GraffDeletedMessages.clearAll();
+                        AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, GraffStrings.DELETED_CLEARED).show());
+                    });
+                });
+                return true;
+        }
+        return false;
     }
 
     private void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == ID_LANGUAGE) {
             presentFragment(new LanguageSelectActivity());
+            return;
+        }
+        if (onMessagesClick(item, view)) {
             return;
         }
         boolean value;
