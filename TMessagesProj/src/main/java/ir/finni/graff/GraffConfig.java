@@ -286,6 +286,19 @@ public final class GraffConfig {
         putBoolean(KEY_LOCAL_TRANSCRIPTION, value);
     }
 
+    // --- Files and downloads ---
+
+    private static final String KEY_KEEP_ORIGINAL_FILE_NAME = "keep_original_file_name";
+
+    /** Files saved to Downloads/Music keep the name they were sent with (not the cache name). On by default. */
+    public static boolean isKeepOriginalFileName() {
+        return getPreferences().getBoolean(KEY_KEEP_ORIGINAL_FILE_NAME, true);
+    }
+
+    public static void setKeepOriginalFileName(boolean value) {
+        putBoolean(KEY_KEEP_ORIGINAL_FILE_NAME, value);
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */
