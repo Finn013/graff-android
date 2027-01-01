@@ -38,5 +38,7 @@
 - Голос: `AudioCapture.startCapture/stopCapture/readOnce` и `RoundVideoCodecRecorder` → `GraffVoice` (эффекты), `GraffVoiceChanger` (pitch).
 - Чат: меню ⋮ — `ChatActivity` (`GraffChatMenu.ALL_MEDIA` = 990); сворачивание — `MessageObject.generateLayout` + `ChatActivity.didPressUrl` (`GraffCollapse`); цвет пузырей — `MessageDrawable.setTop`/отрисовка (`GraffBubbles`); щипок — `chatListView.onInterceptTouchEvent/onTouchEvent` (`GraffPinch`).
 
+- Инструменты сообщений и пересылка (п. 30–47): настройки — `GraffToolsSection` (секции «Инструменты сообщений», «Пересылка», id 200–299, флаги `GraffConfig.KEY_*`). Меню долгого тапа — `GraffMessageMenu` (хуки в `ChatActivity.fillMessageMenu` и `default:` в `processSelectedOption`, option id 1950–1999). Меню ⋮ чата — `GraffChatMenu.addItems/onItem` (id 990–999; 995 — кнопка Graff в панели выделения `GraffSelection`, доступ к выделенным — `ChatActivity.graffGetSelectedMessages()`). Поле ввода — `EditTextCaption` (конструктор и action mode → `GraffInputTools`), `ChatActivityEnterView.processSendingText` (`GraffTextReplacer`) и `sendMessageInternal` (`GraffForward.sendCommentAfter`). Пересылка — `MessagePreviewParams` (конструктор), `DialogsActivity` (условие мультивыбора), `ChatActivity.didSelectDialogs`. Вибрация — `AndroidUtilities.vibrate*`, `BotWebViewVibrationEffect.vibrate`, `LaunchActivity.onResume`; undo — конец `UndoView.showWithAction`. Репост истории — `PeerStoriesView.openRepostStory`. Недавние чаты — `ChatActivity.onResume`.
+
 ## Текущее состояние
 См. GRAFF_CHECKLIST.md и историю коммитов.
