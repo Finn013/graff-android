@@ -4036,6 +4036,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 time = playerSharedScope.player.currentPosition;
             }
             StoryEntry entry = StoryEntry.repostStoryItem(currentStory.getPath(), currentStory.storyItem);
+            ir.finni.graff.GraffStoryRepost.apply(entry, allowShare && currentStory.allowScreenshots()); // Graff: repost without quote
             editor.openForward(StoryRecorder.SourceView.fromStoryViewer(storyViewer), entry, time, true);
             editor.setOnFullyOpenListener(() -> {
                 editOpened = true;

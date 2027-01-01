@@ -455,6 +455,7 @@ public final class GraffConfig {
     public static final String KEY_FWD_NO_CAPTION = "forward_no_caption";
     public static final String KEY_FWD_MULTI_TAP = "forward_multi_tap";
     public static final String KEY_FWD_COMMENT_AFTER = "forward_comment_after";
+    public static final String KEY_STORY_REPOST_NO_QUOTE = "story_repost_no_quote";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {
