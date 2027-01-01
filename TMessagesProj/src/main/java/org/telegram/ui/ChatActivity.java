@@ -36397,6 +36397,10 @@ public class ChatActivity extends BaseFragment implements
                 FactCheckController.getInstance(currentAccount).openFactCheckEditor(getContext(), getResourceProvider(), msg, false);
                 break;
             }
+            case ir.finni.graff.messages.GraffEditedMessages.OPTION_EDIT_HISTORY: { // Graff: edit history
+                ir.finni.graff.messages.GraffEditedMessages.showHistory(this, selectedObject);
+                break;
+            }
             case OPTION_WELCOME_REVERT:
                 getMessagesController().revertWelcomeEphemeralMessage(selectedObject);
                 break;
@@ -48368,6 +48372,8 @@ public class ChatActivity extends BaseFragment implements
             options.add(sendMoneyIndex, OPTION_SEND_MONEY);
             icons.add(sendMoneyIndex, R.drawable.ic_gram);
         }
+
+        ir.finni.graff.messages.GraffEditedMessages.addMenuOption(message, icons, items, options); // Graff: edit history
 
         if (showWelcomeMessageRevertOption(primaryMessage)) {
             items.add(getString(R.string.WelcomeMessageRevert));

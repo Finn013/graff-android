@@ -18195,6 +18195,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
 
         if (editingMessages != null) {
+            ir.finni.graff.messages.GraffEditedMessages.onMessagesEdited(currentAccount, editingMessages); // Graff: save old versions
             for (int b = 0, size = editingMessages.size(); b < size; b++) {
                 TLGen_messages_Messages_messages messagesRes = new TLGen_messages_Messages_messages();
                 ArrayList<MessageObject> messageObjects = editingMessages.valueAt(b);

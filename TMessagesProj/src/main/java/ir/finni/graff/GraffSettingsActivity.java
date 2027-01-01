@@ -137,6 +137,11 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asButton(ID_DELETED_COLOR, GraffStrings.DELETED_COLOR, colorName(GraffConfig.getDeletedColor())));
         items.add(UItem.asButton(ID_DELETED_CLEAR, GraffStrings.DELETED_CLEAR).red());
         items.add(UItem.asShadow(GraffStrings.DELETED_INFO));
+        items.add(UItem.asHeader(GraffStrings.EDITED_HEADER));
+        items.add(UItem.asCheck(ID_EDIT_HISTORY, GraffStrings.EDIT_HISTORY).setChecked(GraffConfig.isEditHistoryEnabled()));
+        items.add(UItem.asButton(ID_EDITED_COLOR, GraffStrings.EDITED_COLOR, colorName(GraffConfig.getEditedColor())));
+        items.add(UItem.asButton(ID_EDITS_CLEAR, GraffStrings.EDITS_CLEAR).red());
+        items.add(UItem.asShadow(GraffStrings.EDITED_INFO));
     }
 
     private static String deletedModeName(int mode) {
@@ -283,6 +288,26 @@ public class GraffSettingsActivity extends BaseFragment {
                     Utilities.globalQueue.postRunnable(() -> {
                         GraffDeletedMessages.clearAll();
                         AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, GraffStrings.DELETED_CLEARED).show());
+                    });
+                });
+                return true;
+            case ID_EDIT_HISTORY: {
+                boolean value = !GraffConfig.isEditHistoryEnabled();
+                GraffConfig.setEditHistoryEnabled(value);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(value);
+                }
+                refreshList();
+                return true;
+            }
+            case ID_EDITED_COLOR:
+                showColorDialog(GraffStrings.EDITED_COLOR, GraffConfig::setEditedColor);
+                return true;
+            case ID_EDITS_CLEAR:
+                showConfirmDialog(GraffStrings.EDITS_CLEAR, GraffStrings.EDITS_CLEAR_CONFIRM, () -> {
+                    Utilities.globalQueue.postRunnable(() -> {
+                        GraffMessagesDb.getInstance().clearEdits();
+                        AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, GraffStrings.EDITS_CLEARED).show());
                     });
                 });
                 return true;
