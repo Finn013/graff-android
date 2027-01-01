@@ -31,6 +31,8 @@ public final class GraffUi {
             GraffToolsSection.button(GraffToolsSection.SECTION_LOOK, 380, GraffStrings.MONET, f -> org.telegram.ui.Components.BulletinFactory.of(f).createSimpleBulletin(org.telegram.messenger.R.raw.info, GraffStrings.MONET_OLD).show(), null, GraffStrings.MONET_INFO);
         }
         GraffToolsSection.button(GraffToolsSection.SECTION_LOOK, 381, GraffStrings.APP_ICON, f -> f.presentFragment(new org.telegram.ui.ThemeActivity(org.telegram.ui.ThemeActivity.THEME_TYPE_BASIC)), null, GraffStrings.APP_ICON_INFO);
+        GraffToolsSection.button(GraffToolsSection.SECTION_LOOK, 382, GraffStrings.DIM_LEVEL, GraffDimOverlay::chooseLevel, GraffDimOverlay::levelName, null);
+        GraffToolsSection.button(GraffToolsSection.SECTION_LOOK, 383, GraffStrings.DIM_TINT, GraffDimOverlay::chooseTint, GraffDimOverlay::tintName, GraffStrings.DIM_INFO);
     }
 
     /** Folder tabs: posts dialogFiltersUpdated so DialogsActivity rebuilds its tabs. */

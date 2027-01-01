@@ -700,6 +700,13 @@ public class GraffSettingsActivity extends BaseFragment {
         listView.adapter.update(true);
     }
 
+    /** Rebuilds the rows (after a value chosen in a dialog of another class changed). */
+    public void graffRefresh() {
+        if (listView != null && listView.adapter != null) {
+            listView.adapter.update(true);
+        }
+    }
+
     /** Same day/night switch as the one in Telegram's Theme settings. */
     private void switchDayNight(View anchor) {
         SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("themeconfig", Activity.MODE_PRIVATE);

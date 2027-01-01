@@ -467,6 +467,8 @@ public final class GraffConfig {
     public static final String KEY_HIDE_NEWS_TAB = "hide_news_tab";
     public static final String KEY_HIDE_HINTS = "hide_chat_list_hints";
     public static final String KEY_MONET = "material_you";
+    public static final String KEY_DIM_LEVEL = "dim_overlay_level";
+    public static final String KEY_DIM_TINT = "dim_overlay_tint";
 
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {

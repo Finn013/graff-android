@@ -7362,6 +7362,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     protected void onResume() {
         super.onResume();
         ir.finni.graff.GraffNoVibration.install(this); // Graff: no vibration
+        ir.finni.graff.GraffDimOverlay.apply(this); // Graff: brightness / colour filter
         WidgetMedia.onAppPaused(false);
         isResumed = true;
         PipCoordinator.getInstance().onActivityResume(this);
