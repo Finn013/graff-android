@@ -237,6 +237,11 @@ public class MessageDrawable extends Drawable {
             gradientColor3 = 0;
             animatedGradient = false;
         }
+        if (overrideColor == null && currentType != TYPE_PREVIEW && !(isOut && isCompact()) && ir.finni.graff.GraffBubbles.has(isOut)) { // Graff: colored messages
+            color = ir.finni.graff.GraffBubbles.color(isOut, isSelected);
+            gradientColor1 = gradientColor2 = gradientColor3 = 0;
+            animatedGradient = false;
+        }
         if (gradientColor1 != 0) {
             color = getColor(Theme.key_chat_outBubble);
         }
@@ -388,6 +393,9 @@ public class MessageDrawable extends Drawable {
             color = getColor(isOut ? Theme.key_chat_outBubbleSelected : Theme.key_chat_inBubbleSelected);
         } else {
             color = getColor(isOut ? Theme.key_chat_outBubble : Theme.key_chat_inBubble);
+        }
+        if (overrideColor == null && currentType != TYPE_PREVIEW && !(isOut && isCompact()) && ir.finni.graff.GraffBubbles.has(isOut)) { // Graff: colored messages
+            color = ir.finni.graff.GraffBubbles.color(isOut, isSelected);
         }
 
         boolean drawWithShadow = shadow && gradientShader == null && !isSelected && !isCrossfadeBackground && !isCompact();

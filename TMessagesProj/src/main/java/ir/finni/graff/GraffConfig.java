@@ -359,6 +359,27 @@ public final class GraffConfig {
         getPreferences().edit().putInt(KEY_VOICE_CHANGER, value).apply();
     }
 
+    private static final String KEY_BUBBLE_OUT_COLOR = "bubble_out_color";
+    private static final String KEY_BUBBLE_IN_COLOR = "bubble_in_color";
+
+    /** ARGB colour of outgoing bubbles, 0 = theme colour (default). */
+    public static int getBubbleOutColor() {
+        return getPreferences().getInt(KEY_BUBBLE_OUT_COLOR, 0);
+    }
+
+    public static void setBubbleOutColor(int value) {
+        getPreferences().edit().putInt(KEY_BUBBLE_OUT_COLOR, value).apply();
+    }
+
+    /** ARGB colour of incoming bubbles, 0 = theme colour (default). */
+    public static int getBubbleInColor() {
+        return getPreferences().getInt(KEY_BUBBLE_IN_COLOR, 0);
+    }
+
+    public static void setBubbleInColor(int value) {
+        getPreferences().edit().putInt(KEY_BUBBLE_IN_COLOR, value).apply();
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */

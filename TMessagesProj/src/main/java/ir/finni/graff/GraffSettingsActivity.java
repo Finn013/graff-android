@@ -88,6 +88,8 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_OPEN_APP_FOLDER = 84;
     private static final int ID_CHAT_MEDIA_MENU = 90;
     private static final int ID_AUTO_DELETE = 91;
+    private static final int ID_BUBBLE_OUT = 92;
+    private static final int ID_BUBBLE_IN = 93;
     private static final int ID_VOICE_ENHANCE = 100;
     private static final int ID_VOICE_RECORDER_SETTINGS = 101;
     private static final int ID_VOICE_CHANGER = 102;
@@ -192,6 +194,8 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asHeader(GraffStrings.CHAT_HEADER));
         items.add(UItem.asCheck(ID_CHAT_MEDIA_MENU, GraffStrings.CHAT_MEDIA_MENU).setChecked(GraffConfig.isChatMediaMenu()));
         items.add(UItem.asButton(ID_AUTO_DELETE, GraffStrings.AUTO_DELETE, autoDeleteName(GraffAutoDelete.current(currentAccount))));
+        items.add(UItem.asButton(ID_BUBBLE_OUT, GraffStrings.BUBBLE_OUT_COLOR, bubbleColorName(GraffConfig.getBubbleOutColor())));
+        items.add(UItem.asButton(ID_BUBBLE_IN, GraffStrings.BUBBLE_IN_COLOR, bubbleColorName(GraffConfig.getBubbleInColor())));
         items.add(UItem.asShadow(chatInfo()));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
@@ -519,7 +523,41 @@ public class GraffSettingsActivity extends BaseFragment {
     }
 
     private static String chatInfo() {
-        return GraffStrings.CHAT_INFO_MEDIA + "\n\n" + GraffStrings.AUTO_DELETE_INFO;
+        return GraffStrings.CHAT_INFO_MEDIA + "\n\n" + GraffStrings.AUTO_DELETE_INFO + "\n\n" + GraffStrings.BUBBLE_INFO;
+    }
+
+    private static String bubbleColorName(int color) {
+        for (int i = 0; i < GraffBubbles.COLORS.length; i++) {
+            if (GraffBubbles.COLORS[i] == color) {
+                return GraffStrings.BUBBLE_COLOR_NAMES[i];
+            }
+        }
+        return String.format("#%06X", color & 0xFFFFFF);
+    }
+
+    private void showBubbleColorDialog(String title, Utilities.Callback<Integer> setter) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        CharSequence[] names = new CharSequence[GraffBubbles.COLORS.length];
+        for (int i = 0; i < names.length; i++) {
+            if (GraffBubbles.COLORS[i] == 0) {
+                names[i] = GraffStrings.BUBBLE_COLOR_NAMES[i];
+            } else {
+                android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder("\u25cf  " + GraffStrings.BUBBLE_COLOR_NAMES[i]);
+                sb.setSpan(new android.text.style.ForegroundColorSpan(GraffBubbles.COLORS[i]), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                names[i] = sb;
+            }
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+        builder.setTitle(title);
+        builder.setItems(names, (dialog, which) -> {
+            setter.run(GraffBubbles.COLORS[which]);
+            GraffBubbles.invalidate();
+            refreshList();
+        });
+        builder.setNegativeButton(GraffStrings.CANCEL, null);
+        showDialog(builder.create());
     }
 
     private static String autoDeleteName(int minutes) {
@@ -572,6 +610,12 @@ public class GraffSettingsActivity extends BaseFragment {
                     builder.setNegativeButton(GraffStrings.CANCEL, null);
                     showDialog(builder.create());
                 }
+                return true;
+            case ID_BUBBLE_OUT:
+                showBubbleColorDialog(GraffStrings.BUBBLE_OUT_COLOR, GraffConfig::setBubbleOutColor);
+                return true;
+            case ID_BUBBLE_IN:
+                showBubbleColorDialog(GraffStrings.BUBBLE_IN_COLOR, GraffConfig::setBubbleInColor);
                 return true;
             case ID_CHAT_MEDIA_MENU:
                 toggle(view, !GraffConfig.isChatMediaMenu(), GraffConfig::setChatMediaMenu);
