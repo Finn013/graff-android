@@ -2535,6 +2535,7 @@ public class ImageLoader {
                     }
                     telegramPath = new File(path, "Telegram");
                 }
+                telegramPath = ir.finni.graff.GraffFiles.downloadDir(telegramPath); // Graff: custom download folder
                 telegramPath.mkdirs();
 
                 if (!telegramPath.isDirectory()) {

@@ -82,6 +82,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_SPEECH_LANGUAGES = 71;
     private static final int ID_DOWNLOAD_BOOST = 72;
     private static final int ID_KEEP_ORIGINAL_FILE_NAME = 80;
+    private static final int ID_DOWNLOAD_DIR = 81;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -166,7 +167,8 @@ public class GraffSettingsActivity extends BaseFragment {
 
         items.add(UItem.asHeader(GraffStrings.FILES_HEADER));
         items.add(UItem.asCheck(ID_KEEP_ORIGINAL_FILE_NAME, GraffStrings.KEEP_ORIGINAL_FILE_NAME).setChecked(GraffConfig.isKeepOriginalFileName()));
-        items.add(UItem.asShadow(GraffStrings.FILES_INFO));
+        items.add(UItem.asButton(ID_DOWNLOAD_DIR, GraffStrings.DOWNLOAD_DIR, downloadDirName()));
+        items.add(UItem.asShadow(GraffStrings.FILES_INFO + "\n\n" + GraffStrings.DOWNLOAD_DIR_INFO));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
         items.add(UItem.asButton(ID_DELETED_MODE, GraffStrings.DELETED_MODE, deletedModeName(GraffConfig.getDeletedMode())));
@@ -440,11 +442,66 @@ public class GraffSettingsActivity extends BaseFragment {
         return false;
     }
 
+    private static String downloadDirName() {
+        String dir = GraffConfig.getDownloadDir();
+        if (TextUtils.isEmpty(dir)) {
+            return GraffStrings.DOWNLOAD_DIR_DEFAULT;
+        }
+        int idx = dir.indexOf("/Android/");
+        return idx > 0 ? dir.substring(idx + 1) : dir;
+    }
+
+    private void setDownloadDir(String path) {
+        if (!TextUtils.isEmpty(path) && !GraffFiles.isWritableDir(new java.io.File(path))) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, GraffStrings.DOWNLOAD_DIR_BAD).show();
+            return;
+        }
+        GraffConfig.setDownloadDir(path);
+        refreshList();
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, GraffStrings.RESTART_NEEDED).show();
+    }
+
+    private void showDownloadDirDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        ArrayList<java.io.File> choices = GraffFiles.downloadDirChoices();
+        ArrayList<String> paths = new ArrayList<>();
+        ArrayList<CharSequence> names = new ArrayList<>();
+        paths.add("");
+        names.add(GraffStrings.DOWNLOAD_DIR_DEFAULT);
+        for (java.io.File f : choices) {
+            String p = f.getAbsolutePath();
+            paths.add(p);
+            boolean sd = !p.startsWith("/storage/emulated/");
+            String shortPath = p.contains("/Android/") ? p.substring(p.indexOf("/Android/") + 1) : p;
+            names.add((p.contains("/Android/media/") && !sd ? GraffStrings.DOWNLOAD_DIR_MEDIA : GraffStrings.DOWNLOAD_DIR_SD) + "\n" + shortPath);
+        }
+        paths.add(null);
+        names.add(GraffStrings.DOWNLOAD_DIR_CUSTOM);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+        builder.setTitle(GraffStrings.DOWNLOAD_DIR);
+        builder.setItems(names.toArray(new CharSequence[0]), (dialog, which) -> {
+            String path = paths.get(which);
+            if (path == null) {
+                String current = GraffConfig.getDownloadDir();
+                showTextDialog(GraffStrings.DOWNLOAD_DIR, TextUtils.isEmpty(current) ? "" : current, GraffStrings.DOWNLOAD_DIR_HINT, false, text -> setDownloadDir(text.trim()));
+            } else {
+                setDownloadDir(path);
+            }
+        });
+        builder.setNegativeButton(GraffStrings.CANCEL, null);
+        showDialog(builder.create());
+    }
+
     /** Returns true if the click was in the "Files and downloads" section. */
     private boolean onFilesClick(UItem item, View view) {
         switch (item.id) {
             case ID_KEEP_ORIGINAL_FILE_NAME:
                 toggle(view, !GraffConfig.isKeepOriginalFileName(), GraffConfig::setKeepOriginalFileName);
+                return true;
+            case ID_DOWNLOAD_DIR:
+                showDownloadDirDialog();
                 return true;
         }
         return false;

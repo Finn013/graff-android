@@ -299,6 +299,17 @@ public final class GraffConfig {
         putBoolean(KEY_KEEP_ORIGINAL_FILE_NAME, value);
     }
 
+    private static final String KEY_DOWNLOAD_DIR = "download_dir";
+
+    /** Absolute path of the folder for downloaded media; empty = upstream folder. Applied after restart. */
+    public static String getDownloadDir() {
+        return getPreferences().getString(KEY_DOWNLOAD_DIR, "");
+    }
+
+    public static void setDownloadDir(String value) {
+        getPreferences().edit().putString(KEY_DOWNLOAD_DIR, value == null ? "" : value).apply();
+    }
+
     private static final String KEY_DOWNLOAD_BOOST = "download_boost";
 
     /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */
