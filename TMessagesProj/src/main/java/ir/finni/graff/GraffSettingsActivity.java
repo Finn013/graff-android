@@ -84,6 +84,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_KEEP_ORIGINAL_FILE_NAME = 80;
     private static final int ID_DOWNLOAD_DIR = 81;
     private static final int ID_SAVE_STORIES = 82;
+    private static final int ID_DOWNLOAD_MANAGER = 83;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -167,6 +168,7 @@ public class GraffSettingsActivity extends BaseFragment {
         items.add(UItem.asShadow(GraffStrings.MEDIA_INFO));
 
         items.add(UItem.asHeader(GraffStrings.FILES_HEADER));
+        items.add(UItem.asButton(ID_DOWNLOAD_MANAGER, R.drawable.msg_download, GraffStrings.DOWNLOAD_MANAGER));
         items.add(UItem.asCheck(ID_KEEP_ORIGINAL_FILE_NAME, GraffStrings.KEEP_ORIGINAL_FILE_NAME).setChecked(GraffConfig.isKeepOriginalFileName()));
         items.add(UItem.asButton(ID_DOWNLOAD_DIR, GraffStrings.DOWNLOAD_DIR, downloadDirName()));
         items.add(UItem.asCheck(ID_SAVE_STORIES, GraffStrings.SAVE_STORIES).setChecked(GraffConfig.isSaveStories()));
@@ -504,6 +506,9 @@ public class GraffSettingsActivity extends BaseFragment {
                 return true;
             case ID_DOWNLOAD_DIR:
                 showDownloadDirDialog();
+                return true;
+            case ID_DOWNLOAD_MANAGER:
+                presentFragment(new GraffDownloadsActivity());
                 return true;
             case ID_SAVE_STORIES:
                 toggle(view, !GraffConfig.isSaveStories(), GraffConfig::setSaveStories);
