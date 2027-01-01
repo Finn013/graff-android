@@ -3948,6 +3948,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         undoView.showWithAction(did, UndoView.ACTION_REMOVED_FROM_FOLDER, neverShow.size(), filter, null, null);
                     }
                     hideActionMode(false);
+                } else if (id == ir.finni.graff.GraffHiddenChats.ACTION_ID) { // Graff: hidden chats
+                    ir.finni.graff.GraffHiddenChats.hide(DialogsActivity.this, selectedDialogs);
+                    hideActionMode(true);
                 } else if (id == ir.finni.graff.GraffFavoriteChats.ACTION_ID) { // Graff: favorite chats
                     ir.finni.graff.GraffFavoriteChats.toggle(DialogsActivity.this, selectedDialogs);
                     hideActionMode(true);
@@ -6702,6 +6705,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         clearItem = otherItem.addSubItem(clear, R.drawable.msg_clear, LocaleController.getString(R.string.ClearHistory));
         blockItem = otherItem.addSubItem(block, R.drawable.msg_block, LocaleController.getString(R.string.BlockUser));
         ir.finni.graff.GraffFavoriteChats.addActionItem(otherItem); // Graff: favorite chats
+        ir.finni.graff.GraffHiddenChats.addActionItem(otherItem); // Graff: hidden chats
 
         muteItem.setOnLongClickListener(e -> {
             performSelectedDialogsAction(selectedDialogs, mute, true, true);
@@ -13710,6 +13714,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         ir.finni.graff.GraffMainMenu.addItems(this, io); // Graff: main menu items
         ir.finni.graff.GraffFavoriteChats.addMenuItem(this, io); // Graff: favorite chats
+        ir.finni.graff.GraffHiddenChats.addMenuItem(this, io); // Graff: hidden chats
         if (ir.finni.graff.GraffMarkRead.isEnabled()) io.add(R.drawable.msg_markread, ir.finni.graff.GraffStrings.MARK_ALL_READ, () -> ir.finni.graff.GraffMarkRead.confirm(this, this::markDialogsAsRead)); // Graff: read all chats
         if (proxyMenuSubItem != null) {
             ThemeBind.textColor(proxyMenuSubItem.subtextView, Theme.key_groupcreate_sectionText, getResourceProvider());

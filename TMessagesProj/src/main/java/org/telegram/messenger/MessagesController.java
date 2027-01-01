@@ -20833,6 +20833,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 for (int a = 0, N = allDialogs.size(); a < N; a++) {
                     final TLGen_Dialog d = allDialogs.get(a);
+                    if (ir.finni.graff.GraffHiddenChats.isHidden(currentAccount, d.id)) continue; // Graff: hidden chats
                     final boolean isCommunity = d instanceof TLGen_Dialog_dialogCommunity;
                     if (d instanceof TLGen_Dialog_dialog || isCommunity) {
                         long dialogId = d.id;
@@ -20875,6 +20876,7 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         for (int a = 0, N = allDialogs.size(); a < N; a++) {
             TLGen_Dialog d = allDialogs.get(a);
+            if (ir.finni.graff.GraffHiddenChats.isHidden(currentAccount, d.id)) continue; // Graff: hidden chats
             if (d instanceof TLGen_Dialog_dialog) {
                 ArrayList<MessageObject> messageObjects = dialogMessage.get(d.id);
                 if (messageObjects != null) {

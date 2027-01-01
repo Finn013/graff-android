@@ -471,6 +471,9 @@ public final class GraffConfig {
     public static final String KEY_DIM_TINT = "dim_overlay_tint";
     public static final String KEY_PREVIEW_MORE = "chat_preview_more_messages";
 
+    // --- Accounts, channels, other (items 57-71, see GraffSecurity / GraffToolsSection) ---
+    public static final String KEY_HIDDEN_CHATS_MENU = "hidden_chats_menu";
+
     /** "Recent chats" in the chat menu: a strip of recently opened chats (on by default). */
     public static boolean isRecentChatsPanel() {
         return getFlag(KEY_RECENT_CHATS, true);
