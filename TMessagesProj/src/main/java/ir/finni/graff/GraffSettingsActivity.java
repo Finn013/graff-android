@@ -80,6 +80,7 @@ public class GraffSettingsActivity extends BaseFragment {
     private static final int ID_NO_LINK_PREVIEW = 61;
     private static final int ID_LOCAL_TRANSCRIPTION = 70;
     private static final int ID_SPEECH_LANGUAGES = 71;
+    private static final int ID_DOWNLOAD_BOOST = 72;
 
     private static final int[] COLOR_VALUES = {0, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA, 0xFF9E9E9E};
     private static final String[] COLOR_NAMES = {GraffStrings.COLOR_DEFAULT, GraffStrings.COLOR_RED, GraffStrings.COLOR_ORANGE, GraffStrings.COLOR_YELLOW, GraffStrings.COLOR_GREEN, GraffStrings.COLOR_BLUE, GraffStrings.COLOR_PURPLE, GraffStrings.COLOR_GRAY};
@@ -159,6 +160,7 @@ public class GraffSettingsActivity extends BaseFragment {
         if (GraffConfig.isLocalTranscription()) {
             items.add(UItem.asButton(ID_SPEECH_LANGUAGES, GraffStrings.SPEECH_LANGUAGES));
         }
+        items.add(UItem.asCheck(ID_DOWNLOAD_BOOST, GraffStrings.DOWNLOAD_BOOST).setChecked(GraffConfig.isDownloadBoost()));
         items.add(UItem.asShadow(GraffStrings.MEDIA_INFO));
 
         items.add(UItem.asHeader(GraffStrings.DELETED_HEADER));
@@ -398,6 +400,9 @@ public class GraffSettingsActivity extends BaseFragment {
                 }
                 return true;
             }
+            case ID_DOWNLOAD_BOOST:
+                toggle(view, !GraffConfig.isDownloadBoost(), GraffConfig::setDownloadBoost);
+                return true;
             case ID_SPEECH_LANGUAGES:
                 if (GraffTranscribe.hasModels()) {
                     presentFragment(new SpeechSettingsActivity());

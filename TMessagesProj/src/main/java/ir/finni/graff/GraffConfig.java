@@ -285,4 +285,15 @@ public final class GraffConfig {
     public static void setLocalTranscription(boolean value) {
         putBoolean(KEY_LOCAL_TRANSCRIPTION, value);
     }
+
+    private static final String KEY_DOWNLOAD_BOOST = "download_boost";
+
+    /** Bigger parts (1 MiB) and more parallel requests (12) when downloading files. Off by default. */
+    public static boolean isDownloadBoost() {
+        return getPreferences().getBoolean(KEY_DOWNLOAD_BOOST, false);
+    }
+
+    public static void setDownloadBoost(boolean value) {
+        putBoolean(KEY_DOWNLOAD_BOOST, value);
+    }
 }
