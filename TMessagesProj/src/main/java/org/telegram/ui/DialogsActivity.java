@@ -12692,7 +12692,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
         boolean onlySelfStories = !isArchive() && getStoriesController().hasOnlySelfStories();
         boolean newVisibility;
-        if (communityId != 0) {
+        if (communityId != 0 || ir.finni.graff.GraffUi.hideStories()) { // Graff: hide stories
             newVisibility = false;
         } else if (isArchive()) {
             newVisibility = !getStoriesController().getHiddenList().isEmpty();
@@ -12700,7 +12700,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             newVisibility = !onlySelfStories && getStoriesController().hasStories();
             onlySelfStories = getStoriesController().hasOnlySelfStories();
         }
-        if (ir.finni.graff.GraffUi.hideStories()) { newVisibility = false; onlySelfStories = false; } // Graff: hide stories
+        if (ir.finni.graff.GraffUi.hideStories()) onlySelfStories = false; // Graff: hide stories
 
         hasOnlySlefStories = onlySelfStories;
 
