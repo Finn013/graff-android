@@ -226,4 +226,15 @@ public final class GraffConfig {
     public static void setHideSponsored(boolean value) {
         putBoolean(KEY_HIDE_SPONSORED, value);
     }
+
+    private static final String KEY_HIDE_PROXY_SPONSOR = "hide_proxy_sponsor";
+
+    /** Do not show the proxy sponsor / promo chat from help.getPromoData. On by default. */
+    public static boolean isHideProxySponsor() {
+        return getPreferences().getBoolean(KEY_HIDE_PROXY_SPONSOR, true);
+    }
+
+    public static void setHideProxySponsor(boolean value) {
+        putBoolean(KEY_HIDE_PROXY_SPONSOR, value);
+    }
 }

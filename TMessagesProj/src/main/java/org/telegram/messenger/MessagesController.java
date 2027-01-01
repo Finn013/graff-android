@@ -9054,6 +9054,11 @@ public class MessagesController extends BaseController implements NotificationCe
                 nextPromoInfoCheckTime = res.expires;
                 noDialog = true;
                 AndroidUtilities.runOnUIThread(() -> applyServerSuggestions(null, null, null));
+            } else if (response instanceof TLGen_help_PromoData_promoData && ir.finni.graff.GraffConfig.isHideProxySponsor()) { // Graff: keep suggestions, drop the promo chat
+                TLGen_help_PromoData_promoData res = (TLGen_help_PromoData_promoData) response;
+                nextPromoInfoCheckTime = res.expires;
+                noDialog = true;
+                AndroidUtilities.runOnUIThread(() -> applyServerSuggestions(res.pending_suggestions, res.dismissed_suggestions, res.custom_pending_suggestion));
             } else if (response instanceof TLGen_help_PromoData_promoData) {
                 TLGen_help_PromoData_promoData res = (TLGen_help_PromoData_promoData) response;
 
